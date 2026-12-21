@@ -17,6 +17,9 @@ interface User {
   permissions?: string[];
   user_id?: string;
   subscription_tier?: string | null;
+  is_admin?: boolean;
+  program_member?: boolean;
+  program_status?: string | null;
 }
 
 interface AuthContextType {

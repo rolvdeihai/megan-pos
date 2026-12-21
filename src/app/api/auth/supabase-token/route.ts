@@ -12,8 +12,8 @@ export async function GET(request: NextRequest) {
   try {
     const owner = await readOwnerSession(request.cookies);
     if (owner) {
-      const { data: user } = await supabaseAdmin.from('users').select('id').eq('id', owner.userId).maybeSingle();
-      if (!user) return NextResponse.json({ token: null }, { status: 401, headers: noStore });
+      const { data: user } = await supabaseAdmin.from('users').select('id, is_active').eq('id', owner.userId).maybeSingle();
+      if (!user || user.is_active === false) return NextResponse.json({ token: null }, { status: 401, headers: noStore });
       const signed = await signSupabaseToken({ ownerId: owner.userId, employeeId: null, userType: 'owner', permissions: ['*'] });
       return NextResponse.json(signed, { headers: noStore });
     }
@@ -27,6 +27,10 @@ export async function GET(request: NextRequest) {
         .maybeSingle();
       // Deactivated or moved employees lose database access within the token TTL
       if (!employee || !employee.is_active || employee.user_id !== staff.originalUserId) {
+        return NextResponse.json({ token: null }, { status: 401, headers: noStore });
+      }
+      const { data: owner } = await supabaseAdmin.from('users').select('is_active').eq('id', employee.user_id).maybeSingle();
+      if (!owner || owner.is_active === false) {
         return NextResponse.json({ token: null }, { status: 401, headers: noStore });
       }
       const permissions = await getEmployeePermissionsForAuth({ role_id: employee.role_id ?? null, role: employee.role ?? null });

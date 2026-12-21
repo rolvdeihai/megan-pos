@@ -631,9 +631,11 @@ details[open]>p{animation:stin .3s ease-out}
           <div class="fld"><label for="f-biz">Nama usaha</label><input id="f-biz" name="biz" autocomplete="organization" maxlength="80"></div>
           <div class="fld"><label for="f-city">Kota</label><input id="f-city" name="city" autocomplete="address-level2" maxlength="60"></div>
           <div class="fld"><label for="f-wa">No. WhatsApp</label><input id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08…"></div>
+          <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nama@gmail.com"><span class="ex">Dipakai untuk akun anggota JetNote nanti.</span></div>
           <div class="fld"><label for="f-ig">Instagram usaha <small>(opsional)</small></label><input id="f-ig" name="ig" maxlength="60" placeholder="@namausaha"><span class="ex">Untuk promosi bareng anggota.</span></div>
           <div class="fld"><label for="f-ref">Diajak oleh <small>(opsional)</small></label><input id="f-ref" name="ref" maxlength="80" placeholder="Nama / usaha yang mengajak"></div>
         </div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
       </fieldset></div>
 
       <p class="q-err" id="q-err" role="alert"></p>
@@ -658,7 +660,7 @@ details[open]>p{animation:stin .3s ease-out}
       </div>
       <div class="send">
         <a class="btn btn-c btn-lg" id="res-send" href="#">Kirim pengajuan ke tim JetNote</a>
-        <p>Aplikasi email Anda terbuka dengan semua jawaban sudah terisi. Tinggal tekan kirim. Kami balas dalam 3 hari kerja.</p>
+        <p id="res-send-note">Jawaban Anda langsung terkirim ke tim kami, dan salinannya masuk ke email Anda. Kami hubungi lewat WhatsApp dalam 3 hari kerja.</p>
       </div>
       <div class="shr" id="shr">
         <b>Satu langkah lagi untuk jangkauan yang lebih luas.</b>
@@ -913,6 +915,7 @@ details[open]>p{animation:stin .3s ease-out}
     if(k==='contact'){
       if(!txt('name')||!txt('biz')||!txt('city'))return 'Isi nama, nama usaha, dan kota.';
       if(txt('wa').replace(/\D/g,'').length<9)return 'Nomor WhatsApp sepertinya belum lengkap.';
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(txt('email')))return 'Alamat email sepertinya belum benar.';
       return '';
     }
     return val(k)?'':'Pilih salah satu dulu.';
@@ -974,7 +977,7 @@ details[open]>p{animation:stin .3s ease-out}
     var lines=[
       'Halo tim JetNote,','','Saya mengajukan usaha saya untuk Full Support Program.','',
       'Nama: '+txt('name'),'Nama usaha: '+biz,'Jenis usaha: '+val('type'),'Kota: '+txt('city'),
-      'WhatsApp: '+txt('wa'),'Instagram: '+(txt('ig')||'-'),'Diajak oleh: '+(txt('ref')||'-'),'',
+      'WhatsApp: '+txt('wa'),'Email: '+txt('email'),'Instagram: '+(txt('ig')||'-'),'Diajak oleh: '+(txt('ref')||'-'),'',
       'Lama berjalan: '+val('stage'),'Omzet per bulan: '+val('omzet'),
       'Tantangan: '+vals('pain').map(function(p){return PAIN[p].l}).join(', '),
       'Target 12 bulan: '+val('plan'),'',
@@ -982,9 +985,35 @@ details[open]>p{animation:stin .3s ease-out}
       'Dukungan yang paling cocok: '+ranked.map(function(k){return SERVICES[k].t}).join(', '),
       'Sinyal investasi: '+sig,'','Terima kasih.'
     ];
-    var send=$('#res-send');
-    send.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Pengajuan Full Support Program: '+biz)+'&body='+encodeURIComponent(lines.join('\n'));
-    send.onclick=function(){setTimeout(function(){$('#shr').classList.add('on')},400)};
+    var send=$('#res-send'),note=$('#res-send-note'),sent=false,sending=false;
+    var mailto='mailto:'+EMAIL+'?subject='+encodeURIComponent('Pengajuan Full Support Program: '+biz)+'&body='+encodeURIComponent(lines.join('\n'));
+    var payload={
+      name:txt('name'),biz:biz,city:txt('city'),wa:txt('wa'),email:txt('email'),ig:txt('ig'),ref:txt('ref'),
+      website:(form.querySelector('[name=website]')||{}).value||'',
+      type:val('type'),stage:val('stage'),omzet:val('omzet'),plan:val('plan'),
+      pain:vals('pain').map(function(p){return PAIN[p].l}),model:txt('model'),goal:txt('goal'),
+      recommended:ranked,readiness:ready
+    };
+    send.href='#';
+    send.onclick=function(e){
+      e.preventDefault();
+      if(sent||sending)return;
+      sending=true;send.textContent='Mengirim…';send.setAttribute('aria-disabled','true');
+      fetch('/api/public/program/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+        .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+        .then(function(x){
+          sending=false;
+          if(!x.ok)throw new Error(x.d.error||'Gagal');
+          sent=true;send.textContent='Pengajuan terkirim ✓';
+          note.textContent=x.d.duplicate?x.d.message:'Terima kasih! Cek email '+payload.email+' untuk salinannya. Tim kami menghubungi lewat WhatsApp dalam 3 hari kerja.';
+          setTimeout(function(){$('#shr').classList.add('on')},400);
+        })
+        .catch(function(er){
+          sending=false;send.removeAttribute('aria-disabled');send.textContent='Kirim lewat aplikasi email';send.href=mailto;
+          send.onclick=function(){setTimeout(function(){$('#shr').classList.add('on')},400)};
+          note.textContent=(er&&er.message&&er.message!=='Gagal'&&er.message!=='Failed to fetch'?er.message+' ':'')+'Pengiriman otomatis gagal. Tekan tombol di atas untuk mengirim lewat aplikasi email Anda (semua jawaban sudah terisi).';
+        });
+    };
 
     // referral share
     var refUrl=PAGE+'?ref='+encodeURIComponent(biz);

@@ -43,7 +43,7 @@ export async function middleware(request: NextRequest) {
   const staffLoginPath = /^\/[^\/]+\/staff-login$/;
 
   // Owner-only routes (non-dashboard)
-  const ownerOnlyRoutes = ['/setup-restaurant'];
+  const ownerOnlyRoutes = ['/setup-restaurant', '/admin'];
 
   // Allow staff login page
   if (staffLoginPath.test(pathname)) {
@@ -112,6 +112,8 @@ export const config = {
   matcher: [
     '/dashboard/:path*',
     '/setup-restaurant/:path*',
+    '/admin',
+    '/admin/:path*',
     '/products/:path*',
     '/orders/:path*',
     '/settings/:path*',

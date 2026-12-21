@@ -18,7 +18,9 @@ import {
   Cog6ToothIcon,
   CreditCardIcon,
   ArrowRightOnRectangleIcon,
-  PresentationChartLineIcon
+  PresentationChartLineIcon,
+  SparklesIcon,
+  ShieldCheckIcon
 } from '@heroicons/react/24/outline';
 import { getUserRoleLabel, getVisibleDashboardNavItems } from '@/lib/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
@@ -43,6 +45,8 @@ const iconMap: Record<string, any> = {
   Settings: Cog6ToothIcon,
   Billing: CreditCardIcon,
   Inventory: ClipboardDocumentListIcon,
+  'Full Support': SparklesIcon,
+  Admin: ShieldCheckIcon,
 };
 
 export default function Navbar({ mode, restaurant, settings, showAuthControls = true }: NavbarProps) {
@@ -92,7 +96,13 @@ export default function Navbar({ mode, restaurant, settings, showAuthControls = 
     }
   };
 
-  const filteredLinks = getVisibleDashboardNavItems(permissions);
+  const ownerExtras = !isStaff && user
+    ? [
+        ...(user.program_member ? [{ label: 'Full Support', href: '/dashboard/support', permission: 'view_dashboard' as const }] : []),
+        ...(user.is_admin ? [{ label: 'Admin', href: '/admin', permission: 'view_dashboard' as const }] : []),
+      ]
+    : [];
+  const filteredLinks = [...getVisibleDashboardNavItems(permissions), ...ownerExtras];
   const roleLabel = getUserRoleLabel(currentUser as {
     user_type?: 'owner' | 'staff';
     role_name?: string | null;

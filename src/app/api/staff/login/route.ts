@@ -1,3 +1,4 @@
+import { ilikeExact } from '@/lib/program/server';
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getEmployeePermissionsForAuth } from '@/lib/rbac-server';
@@ -30,7 +31,7 @@ async function findRestaurant(slug: string): Promise<Restaurant | null> {
   const { data } = await supabaseAdmin
     .from('users')
     .select('id, restaurant_slug, restaurant_name')
-    .ilike('restaurant_slug', slug.trim().toLowerCase())
+    .ilike('restaurant_slug', ilikeExact(slug.trim().toLowerCase()))
     .maybeSingle();
   if (!data) return null;
 
@@ -124,7 +125,7 @@ export async function POST(request: NextRequest) {
         .from('employees')
         .select(EMPLOYEE_FIELDS)
         .eq('user_id', restaurant.id)
-        .ilike('email', email)
+        .ilike('email', ilikeExact(email))
         .eq('pin_code', pin)
         .eq('is_active', true)
         .limit(1);

@@ -13,7 +13,18 @@ export type Actor = {
   isOwner: boolean;
 };
 
+async function ownerIsActive(ownerId: string): Promise<boolean> {
+  const { data } = await supabaseAdmin.from('users').select('is_active').eq('id', ownerId).maybeSingle();
+  return Boolean(data) && data!.is_active !== false;
+}
+
 export async function getActor(request: NextRequest): Promise<Actor | null> {
+  const actor = await getActorUnchecked(request);
+  if (!actor) return null;
+  return (await ownerIsActive(actor.ownerId)) ? actor : null;
+}
+
+async function getActorUnchecked(request: NextRequest): Promise<Actor | null> {
   const ownerCookie = request.cookies.get('megan_pos_auth');
   if (ownerCookie?.value) {
     const authData = (await ownerCookiePayload(ownerCookie.value));
@@ -32,13 +43,17 @@ export async function getActor(request: NextRequest): Promise<Actor | null> {
 /** Same as getActor, for server actions and server components (no request object). */
 export async function getActorFromCookies(): Promise<Actor | null> {
   const store = await cookies();
+  let actor: Actor | null = null;
   const owner = await ownerCookiePayload(store.get('megan_pos_auth')?.value);
-  if (owner?.userId) return { ownerId: owner.userId, employeeId: null, isOwner: true };
-  const staff = await staffCookiePayload(store.get('megan_pos_staff')?.value);
-  if (staff?.originalUserId && staff.userId) {
-    return { ownerId: staff.originalUserId, employeeId: staff.userId, isOwner: false };
+  if (owner?.userId) actor = { ownerId: owner.userId, employeeId: null, isOwner: true };
+  else {
+    const staff = await staffCookiePayload(store.get('megan_pos_staff')?.value);
+    if (staff?.originalUserId && staff.userId) {
+      actor = { ownerId: staff.originalUserId, employeeId: staff.userId, isOwner: false };
+    }
   }
-  return null;
+  if (!actor) return null;
+  return (await ownerIsActive(actor.ownerId)) ? actor : null;
 }
 
 /** Resolve the actor and check one permission. Owners pass every check. */

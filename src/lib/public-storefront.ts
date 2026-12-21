@@ -2,6 +2,7 @@
 // database access (RLS blocks the anon key), so everything a public page shows
 // comes from here, limited to fields that are safe to publish: no owner
 // email, password hash, cost prices, stock levels or other customers' orders.
+import { ilikeExact } from '@/lib/program/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { applyIngredientAvailability } from '@/lib/menu-availability';
 
@@ -18,7 +19,7 @@ export async function findPublicRestaurant(slug: string): Promise<PublicRestaura
   const { data } = await supabaseAdmin
     .from('users')
     .select('id, restaurant_name, restaurant_slug')
-    .ilike('restaurant_slug', normalized)
+    .ilike('restaurant_slug', ilikeExact(normalized))
     .maybeSingle();
   return data || null;
 }

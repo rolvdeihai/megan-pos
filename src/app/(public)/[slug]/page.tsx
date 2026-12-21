@@ -909,7 +909,7 @@ export default function PublicOrderPage() {
                 </div>
                 <h2 className="text-2xl font-bold text-gray-900">Booking belum bisa diterima</h2>
                 <p className="mt-2 text-gray-600">
-                  {rejectReason ? `Alasan: ${rejectReason}` : 'Restoran belum bisa menerima booking ini.'} Silakan coba jam atau
+                  {rejectReason ? `Alasan: ${rejectReason.trim().replace(/[.!?]*$/, "")}.` : 'Restoran belum bisa menerima booking ini.'} Silakan coba jam atau
                   meja lain.
                 </p>
                 <button

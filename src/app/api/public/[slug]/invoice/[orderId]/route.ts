@@ -61,6 +61,11 @@ export async function GET(
     }
 
     const { booking_status: _bookingStatus, ...invoice } = order;
+    // orders.created_at is "timestamp without time zone" holding UTC; mark it
+    // as UTC so the browser shows the customer's local time.
+    if (invoice.created_at && !/[zZ]|[+-]\d{2}:?\d{2}$/.test(invoice.created_at)) {
+      invoice.created_at = `${invoice.created_at}Z`;
+    }
     const settings = await getPublicSettings(restaurant.id);
 
     return NextResponse.json(

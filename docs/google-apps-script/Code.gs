@@ -36,6 +36,11 @@ function doPost(e) {
     const data = JSON.parse(e.postData.contents);
     const { type, email, otp, name, restaurantName } = data;
 
+    // Full Support Program emails: the app renders the HTML; this script only delivers it
+    if (type === 'program_email') {
+      return jsonResponse(sendProgramEmail(data));
+    }
+
     // Validate based on type
     if (type === 'new_order' || type === 'booking_status') {
       if (!email || !data.orderNumber) {
@@ -304,6 +309,38 @@ function sendBookingStatusEmail(email, data) {
 /**
  * Send Email Helper
  */
+/**
+ * Full Support Program email (daily lessons/digests, decisions, notices).
+ * Optional shared secret: set Script Property API_KEY to the same value as the
+ * app's GAS_API_KEY env var, and requests without it are refused.
+ */
+function sendProgramEmail(data) {
+  const apiKey = PropertiesService.getScriptProperties().getProperty('API_KEY');
+  if (apiKey && data.apiKey !== apiKey) {
+    return { success: false, error: 'Unauthorized' };
+  }
+  const to = String(data.email || '').trim();
+  const subject = String(data.subject || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) || !subject || !data.htmlBody) {
+    return { success: false, error: 'email, subject dan htmlBody diperlukan' };
+  }
+  if (MailApp.getRemainingDailyQuota() < 1) {
+    return { success: false, error: 'Kuota email harian Apps Script habis' };
+  }
+  try {
+    MailApp.sendEmail({
+      to: to,
+      subject: subject.slice(0, 250),
+      htmlBody: String(data.htmlBody),
+      body: String(data.textBody || ''),
+      name: 'JetNote Full Support Program'
+    });
+    return { success: true, message: 'Email berhasil dikirim' };
+  } catch (error) {
+    return { success: false, error: error.toString() };
+  }
+}
+
 function sendEmail(to, subject, htmlBody) {
   try {
     MailApp.sendEmail({

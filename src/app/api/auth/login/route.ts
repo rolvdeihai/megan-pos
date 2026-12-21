@@ -33,6 +33,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (userData.is_active === false) {
+      return NextResponse.json(
+        { error: 'Akun ini dinonaktifkan. Hubungi tim JetNote.' },
+        { status: 403 }
+      );
+    }
+
     // 3. Buat response dengan cookie
     const response = NextResponse.json({
       user: {
