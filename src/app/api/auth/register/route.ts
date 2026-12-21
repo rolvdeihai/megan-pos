@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { hashPassword } from '@/lib/auth-utils';
+import { OWNER_COOKIE, signSession, sessionCookieOptions } from '@/lib/session';
 
 export async function POST(request: NextRequest) {
   try {
@@ -111,21 +112,9 @@ export async function POST(request: NextRequest) {
       }
     });
 
-    const authToken = JSON.stringify({
-      userId,
-      email,
-      timestamp: Date.now()
-    });
+    const authToken = await signSession({ typ: 'owner', userId, email });
 
-    response.cookies.set({
-      name: 'megan_pos_auth',
-      value: authToken,
-      httpOnly: true,
-      path: '/',
-      maxAge: 60 * 60 * 24 * 7,
-      sameSite: 'strict',
-      secure: process.env.NODE_ENV === 'production',
-    });
+    response.cookies.set({ name: OWNER_COOKIE, value: authToken, ...sessionCookieOptions });
 
     return response;
 

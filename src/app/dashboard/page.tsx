@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   CurrencyDollarIcon,
   ShoppingBagIcon,
@@ -17,11 +17,13 @@ import {
   CreditCardIcon,
   Cog6ToothIcon,
   GlobeAltIcon,
+  LockClosedIcon,
 } from '@heroicons/react/24/outline';
 import { PERMISSIONS, hasPermission } from '@/lib/permissions';
 import { getUserRoleLabel } from '@/lib/navigation';
 import { useAuth } from '@/components/auth/AuthProvider';
 import OrdersPage from './orders/page';
+import CloseShiftModal from '@/components/dashboard/CloseShiftModal';
 
 type DateRange = 'today' | '7days' | '30days' | 'thisMonth' | 'lastMonth';
 
@@ -36,6 +38,7 @@ export default function DashboardPage() {
   const [statsLoading, setStatsLoading] = useState(true);
   const [dateRange, setDateRange] = useState<DateRange>('thisMonth');
   const [autoOpenOrder, setAutoOpenOrder] = useState(false);
+  const [showCloseShift, setShowCloseShift] = useState(false);
 
   // Helper: konversi pilihan range ke start_date & end_date (ISO string)
   const getDateRangeParams = (range: DateRange) => {
@@ -176,6 +179,7 @@ export default function DashboardPage() {
   ];
 
   const allowedActions = quickActions.filter(a => hasPermission(permissions, a.permission));
+  const canCloseShift = hasPermission(permissions, PERMISSIONS.MANAGE_ORDERS) || hasPermission(permissions, PERMISSIONS.VIEW_REPORTS);
 
   const getRangeLabel = (range: DateRange) => {
     switch (range) {
@@ -213,9 +217,21 @@ export default function DashboardPage() {
               })}
             </p>
           </div>
-          <div className="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-2 self-start sm:self-auto">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-sm font-semibold">{roleLabel}</span>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <div className="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-sm font-semibold">{roleLabel}</span>
+            </div>
+            {canCloseShift && (
+              <button
+                type="button"
+                onClick={() => setShowCloseShift(true)}
+                className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-primary shadow-lg hover:bg-blue-50 transition"
+              >
+                <LockClosedIcon className="w-5 h-5" />
+                Tutup Shift
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -310,6 +326,15 @@ export default function DashboardPage() {
           </div>
         </main>
       </div>
+
+      <AnimatePresence>
+        {showCloseShift && (
+          <CloseShiftModal
+            onClose={() => setShowCloseShift(false)}
+            onClosed={() => fetchStats(dateRange)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

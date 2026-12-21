@@ -12,6 +12,7 @@ import {
   createPendingSubscription,
 } from '@/lib/subscription';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { getActorFromCookies } from '@/lib/request-actor';
 
 export async function getPackage(packageId: string) {
   const { data, error } = await supabaseAdmin
@@ -51,7 +52,13 @@ interface CheckoutResult {
 
 export async function initiateCheckout(params: CheckoutParams): Promise<CheckoutResult> {
   try {
-    const { userId, packageId, paymentMethod, userEmail, userName } = params;
+    // The account comes from the signed session, never from the browser
+    const actor = await getActorFromCookies();
+    if (!actor?.isOwner) {
+      return { success: false, error: 'Silakan login sebagai pemilik restoran.' };
+    }
+    const userId = actor.ownerId;
+    const { packageId, paymentMethod, userEmail, userName } = params;
     console.log('[initiateCheckout] Starting:', { userId, packageId, paymentMethod });
 
     // Validate subscription change

@@ -12,6 +12,7 @@ import {
   createPendingSubscription,
 } from '@/lib/subscription';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { getActorFromCookies } from '@/lib/request-actor';
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
@@ -23,12 +24,19 @@ export interface CreateInvoiceResult {
 }
 
 export async function createPaymentInvoice(
-  userId: string,
+  _userId: string,
   packageId: string,
   userEmail: string,
   userName: string
 ): Promise<CreateInvoiceResult> {
   try {
+    // The account comes from the signed session, never from the browser
+    const actor = await getActorFromCookies();
+    if (!actor?.isOwner) {
+      return { success: false, error: 'Silakan login sebagai pemilik restoran.' };
+    }
+    const userId = actor.ownerId;
+
     // Validate subscription change
     const validation = await validateSubscriptionChange(userId, packageId);
 
@@ -82,7 +90,10 @@ export async function createPaymentInvoice(
   }
 }
 
-export async function getCurrentSubscription(userId: string) {
+export async function getCurrentSubscription(_userId?: string) {
+  const actor = await getActorFromCookies();
+  if (!actor) return { error: 'Unauthorized' };
+  const userId = actor.ownerId;
   const { data, error } = await supabaseAdmin
     .from('user_subscriptions')
     .select('*, packages(id, name, price, features)')
@@ -98,10 +109,13 @@ export async function getCurrentSubscription(userId: string) {
 }
 
 export async function getSubscriptionById(subscriptionId: string) {
+  const actor = await getActorFromCookies();
+  if (!actor) return { error: 'Unauthorized' };
   const { data, error } = await supabaseAdmin
     .from('user_subscriptions')
     .select('id, status, package_id')
     .eq('id', subscriptionId)
+    .eq('user_id', actor.ownerId)
     .maybeSingle();
 
   if (error) {

@@ -4,7 +4,9 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
-import { getRequiredPermissionForPath, hasPermission } from '@/lib/permissions';
+import { getRequiredPermissionForPath, hasPermission, PERMISSIONS } from '@/lib/permissions';
+import { getOwnerId } from '@/lib/user-scope';
+import BookingRequestWatcher from '@/components/dashboard/BookingRequestWatcher';
 
 export default function DashboardLayout({
   children,
@@ -54,9 +56,13 @@ export default function DashboardLayout({
     );
   }
 
+  const ownerId = getOwnerId(user);
+  const canHandleBookings = hasPermission(permissions, PERMISSIONS.MANAGE_ORDERS);
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar mode="dashboard" />
+      {canHandleBookings && ownerId && <BookingRequestWatcher ownerId={ownerId} />}
 
       <main className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
         {children}

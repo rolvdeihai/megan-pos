@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
-import { CogIcon, BellIcon, CreditCardIcon, UserIcon, ClipboardDocumentIcon } from '@heroicons/react/24/outline';
+import { CogIcon, BellIcon, CreditCardIcon, UserIcon, ClipboardDocumentIcon, ChevronDownIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import { usePersistedToggle } from '@/lib/use-persisted-toggle';
 import { useAuth } from '@/components/auth/AuthProvider';
 import ThemeSettings from '@/components/settings/ThemeSettings';
+import RestaurantPinSettings from '@/components/settings/RestaurantPinSettings';
 import OTPInput from '@/components/auth/OTPInput';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -35,6 +37,7 @@ export default function SettingsPage() {
   const [otp, setOtp] = useState('');
   const [otpError, setOtpError] = useState(false);
   const [countdown, setCountdown] = useState(0);
+  const [showPasswordSection, togglePasswordSection] = usePersistedToggle('megan_pos_show_password_section', false);
 
   const [businessForm, setBusinessForm] = useState({
     tax_percentage: 10,
@@ -75,7 +78,7 @@ export default function SettingsPage() {
     try {
       const { data: userData, error: userError } = await supabase
         .from('users')
-        .select('*')
+        .select('id, email, full_name, phone, restaurant_name, restaurant_slug, subscription_tier, subscription_end_date, created_at, updated_at, is_verified, pricing_tier')
         .eq('id', user.id)
         .single();
 
@@ -261,6 +264,7 @@ export default function SettingsPage() {
         body: JSON.stringify({
           email: user.email,
           password: passwordForm.newPassword,
+          otp,
         }),
       });
 
@@ -388,6 +392,7 @@ export default function SettingsPage() {
     { id: 'business', label: 'Pengaturan Bisnis', icon: CreditCardIcon },
     { id: 'appearance', label: 'Tampilan', icon: CogIcon },
     { id: 'notifications', label: 'Notifikasi', icon: BellIcon },
+    ...(user?.user_type === 'owner' ? [{ id: 'security', label: 'Keamanan', icon: LockClosedIcon }] : []),
   ] as const;
 
   if (authLoading || loading) return <div className="max-w-7xl mx-auto py-8 flex justify-center items-center"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div></div>;
@@ -572,8 +577,18 @@ export default function SettingsPage() {
 
                 {/* Change Password Section */}
                 <div className="pt-6 border-t">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Ganti Password</h3>
-                  
+                  <button
+                    type="button"
+                    onClick={togglePasswordSection}
+                    aria-expanded={showPasswordSection}
+                    className="w-full flex items-center justify-between text-left"
+                  >
+                    <span className="text-lg font-semibold text-gray-900">Ganti Password</span>
+                    <ChevronDownIcon className={`w-5 h-5 text-gray-500 transition-transform ${showPasswordSection ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {showPasswordSection && (
+                  <div className="mt-4">
                   {passwordStep === 'otp' && (
                     <div className="space-y-4">
                       <p className="text-sm text-gray-600">
@@ -667,6 +682,8 @@ export default function SettingsPage() {
                         Batal
                       </button>
                     </div>
+                  )}
+                  </div>
                   )}
                 </div>
 
@@ -929,6 +946,20 @@ export default function SettingsPage() {
                   </button>
                 </div>
               </div>
+            </motion.div>
+          )}
+
+          {activeTab === 'security' && (
+            <motion.div
+              key="settings-security"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.24, ease: 'easeOut' }}
+              className="bg-white rounded-xl shadow p-8"
+            >
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Keamanan</h2>
+              <RestaurantPinSettings />
             </motion.div>
           )}
           </AnimatePresence>

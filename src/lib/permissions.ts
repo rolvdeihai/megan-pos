@@ -9,6 +9,8 @@ export const PERMISSIONS = {
   MANAGE_BILLING: 'manage_billing',
   MANAGE_ATTENDANCE: 'manage_attendance',
   MANAGE_PAYROLL: 'manage_payroll',
+  // Not an access right: turns on the two-step staff login for this role.
+  REQUIRE_TWO_STEP_LOGIN: 'require_two_step_login',
 } as const;
 
 export type PermissionCode = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
@@ -64,11 +66,20 @@ export const PERMISSION_DEFINITIONS = [
     label: 'Kelola Penggajian',
     description: 'Buat dan kelola slip gaji karyawan.',
   },
+  {
+    code: PERMISSIONS.REQUIRE_TWO_STEP_LOGIN,
+    label: 'Wajib Login 2 Lapis',
+    description: 'Login harus memakai PIN restoran, lalu email dan PIN karyawan. Tanpa ini cukup PIN karyawan.',
+  },
 ] as const;
+
+// Permissions that are security settings rather than access rights: never
+// granted automatically (legacy roles, "select all" defaults).
+export const LOGIN_POLICY_PERMISSION_CODES: PermissionCode[] = [PERMISSIONS.REQUIRE_TWO_STEP_LOGIN];
 
 export const DEFAULT_PERMISSION_CODES: PermissionCode[] = PERMISSION_DEFINITIONS.map(
   (permission) => permission.code
-);
+).filter((code) => !LOGIN_POLICY_PERMISSION_CODES.includes(code));
 
 const LEGACY_ROLE_PERMISSIONS: Record<string, PermissionCode[]> = {
   admin: DEFAULT_PERMISSION_CODES,

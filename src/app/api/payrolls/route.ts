@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { cookies } from 'next/headers';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { ownerCookiePayload, staffCookiePayload } from '@/lib/session';
 
 // GET /api/payrolls - List payrolls for current user
 export async function GET(request: NextRequest) {
@@ -13,10 +13,10 @@ export async function GET(request: NextRequest) {
     let userId: string | null = null;
     
     if (ownerCookie?.value) {
-      const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+      const authData = (await ownerCookiePayload(ownerCookie.value));
       userId = authData?.userId || null;
     } else if (staffCookie?.value) {
-      const authData = parseJsonCookie<{ originalUserId?: string }>(staffCookie.value);
+      const authData = (await staffCookiePayload(staffCookie.value));
       userId = authData?.originalUserId || null;
     }
     
@@ -66,10 +66,10 @@ export async function POST(request: NextRequest) {
     let userId: string | null = null;
     
     if (ownerCookie?.value) {
-      const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+      const authData = (await ownerCookiePayload(ownerCookie.value));
       userId = authData?.userId || null;
     } else if (staffCookie?.value) {
-      const authData = parseJsonCookie<{ originalUserId?: string }>(staffCookie.value);
+      const authData = (await staffCookiePayload(staffCookie.value));
       userId = authData?.originalUserId || null;
     }
     

@@ -484,6 +484,19 @@ export default function TransactionsPage() {
 
   const { user, isLoading: authLoading } = useAuth();
 
+  // Deep link filters, e.g. from Tutup Shift: ?payment_method=cash&start=ISO&end=ISO
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const method = params.get('payment_method');
+    const type = params.get('type');
+    const start = params.get('start');
+    const end = params.get('end');
+    if (method) setPaymentMethod(method);
+    if (type) setTransactionType(type);
+    if (start && !Number.isNaN(Date.parse(start))) setStartDate(new Date(start));
+    if (end && !Number.isNaN(Date.parse(end))) setEndDate(new Date(end));
+  }, []);
+
   useEffect(() => {
     if (user?.id) {
       fetchTransactions();

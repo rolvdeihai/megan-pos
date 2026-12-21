@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { ownerCookiePayload } from '@/lib/session';
 import { cookies } from 'next/headers';
 
 // Get all roles with permissions for current user
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized - No auth cookie' }, { status: 401 });
     }
 
-    const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+    const authData = (await ownerCookiePayload(ownerCookie.value));
     const userId = authData?.userId;
     
     console.log('Roles API - UserId:', userId);
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+    const authData = (await ownerCookiePayload(ownerCookie.value));
     const userId = authData?.userId;
 
     if (!userId) {

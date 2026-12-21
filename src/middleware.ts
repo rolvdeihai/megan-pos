@@ -1,19 +1,24 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getLegacyRolePermissions, getRequiredPermissionForPath, hasPermission } from '@/lib/permissions';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { OWNER_COOKIE, STAFF_COOKIE, readOwnerSession, readStaffSession } from '@/lib/session';
 
-export function middleware(request: NextRequest) {
-  const ownerToken = request.cookies.get('megan_pos_auth');
-  const staffToken = request.cookies.get('megan_pos_staff');
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const ownerSession = parseJsonCookie<{ userId?: string }>(ownerToken?.value);
-  const hasValidOwnerSession = Boolean(ownerSession?.userId);
-  const hasInvalidOwnerCookie = Boolean(ownerToken?.value) && !hasValidOwnerSession;
+  // Sessions are signed JWTs; anything that fails verification (tampered,
+  // expired, or an old unsigned cookie) counts as logged out and is cleared.
+  const ownerSession = await readOwnerSession(request.cookies);
+  const staffSession = ownerSession ? null : await readStaffSession(request.cookies);
+  const hasValidOwnerSession = Boolean(ownerSession);
+  const hasInvalidOwnerCookie = Boolean(request.cookies.get(OWNER_COOKIE)?.value) && !hasValidOwnerSession;
+  const hasInvalidStaffCookie = Boolean(request.cookies.get(STAFF_COOKIE)?.value) && !staffSession && !hasValidOwnerSession;
 
   const withCookieCleanup = (response: NextResponse) => {
     if (hasInvalidOwnerCookie) {
-      response.cookies.delete('megan_pos_auth');
+      response.cookies.delete(OWNER_COOKIE);
+    }
+    if (hasInvalidStaffCookie) {
+      response.cookies.delete(STAFF_COOKIE);
     }
     return response;
   };
@@ -47,9 +52,8 @@ export function middleware(request: NextRequest) {
 
   // Check dashboard routes (allow both owner and staff)
   if (pathname.startsWith('/dashboard')) {
-    console.log('[Middleware] Dashboard access. Owner session:', hasValidOwnerSession, 'Staff token exists:', !!staffToken);
-    // Jika tidak ada token sama sekali
-    if (!hasValidOwnerSession && !staffToken) {
+    // Jika tidak ada sesi yang valid sama sekali
+    if (!hasValidOwnerSession && !staffSession) {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('redirect', pathname);
       return withCookieCleanup(NextResponse.redirect(loginUrl));
@@ -62,28 +66,16 @@ export function middleware(request: NextRequest) {
 
     // Staff permission check
     const requiredPermission = getRequiredPermissionForPath(pathname);
-    console.log('[Middleware] Required permission:', requiredPermission);
     if (!requiredPermission) {
       return withCookieCleanup(NextResponse.next());
     }
 
-    try {
-      const staffData = parseJsonCookie<{ permissions?: string[]; role?: string }>(staffToken?.value);
-      console.log('[Middleware] Staff data parsed:', staffData ? 'success' : 'failed');
-      const hasPermissionsField = Array.isArray(staffData?.permissions) && (staffData?.permissions?.length || 0) > 0;
-      const staffPermissions = hasPermissionsField
-        ? (staffData?.permissions as string[])
-        : getLegacyRolePermissions(staffData?.role);
-      console.log('[Middleware] Using permissions:', hasPermissionsField ? 'from db' : 'legacy role-based');
-
-      console.log('[Middleware] Staff permissions:', staffPermissions);
-      if (hasPermission(staffPermissions, requiredPermission)) {
-        console.log('[Middleware] Staff access granted');
-        return withCookieCleanup(NextResponse.next());
-      }
-      console.log('[Middleware] Staff access denied - insufficient permissions');
-    } catch (error) {
-      console.error('[Middleware] Failed to parse staff token:', error);
+    const hasPermissionsField = Array.isArray(staffSession?.permissions) && (staffSession?.permissions?.length || 0) > 0;
+    const staffPermissions = hasPermissionsField
+      ? (staffSession?.permissions as string[])
+      : getLegacyRolePermissions(staffSession?.role);
+    if (hasPermission(staffPermissions, requiredPermission)) {
+      return withCookieCleanup(NextResponse.next());
     }
 
     return withCookieCleanup(NextResponse.redirect(new URL('/dashboard', request.url)));

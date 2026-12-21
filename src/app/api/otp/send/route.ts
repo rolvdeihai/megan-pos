@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createAndSendOTP } from '@/lib/otp-service';
+import { supabaseAdmin } from '@/lib/supabase-admin';
 
 export async function POST(request: NextRequest) {
   try {
@@ -8,9 +9,6 @@ export async function POST(request: NextRequest) {
     console.log('=== OTP REQUEST ===');
     console.log('Email:', email);
     console.log('Type:', type);
-    console.log('SUPABASE_URL:', process.env.NEXT_PUBLIC_SUPABASE_URL);
-    console.log('SERVICE_ROLE_KEY first 20 chars:', process.env.SUPABASE_SERVICE_ROLE_KEY?.substring(0, 20) + '...');
-    console.log('SERVICE_ROLE_KEY includes service_role?', process.env.SUPABASE_SERVICE_ROLE_KEY?.includes('service_role'));
 
     if (!email || !type) {
       return NextResponse.json(
@@ -26,7 +24,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const result = await createAndSendOTP(email, type, name);
+    let recipientName = name;
+    if (type === 'forgot_password') {
+      // Checked here (service role) because the browser can no longer read users
+      const { data: account } = await supabaseAdmin
+        .from('users')
+        .select('full_name')
+        .eq('email', email)
+        .maybeSingle();
+      if (!account) {
+        return NextResponse.json({ error: 'Email tidak ditemukan dalam sistem kami' }, { status: 404 });
+      }
+      recipientName = account.full_name || name;
+    }
+
+    const result = await createAndSendOTP(email, type, recipientName);
     
     console.log('=== OTP RESULT ===');
     console.log('Success:', result.success);

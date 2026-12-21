@@ -37,7 +37,7 @@ function doPost(e) {
     const { type, email, otp, name, restaurantName } = data;
 
     // Validate based on type
-    if (type === 'new_order') {
+    if (type === 'new_order' || type === 'booking_status') {
       if (!email || !data.orderNumber) {
         return jsonResponse({ success: false, error: 'Email dan orderNumber diperlukan' });
       }
@@ -58,6 +58,9 @@ function doPost(e) {
       case 'new_order':
         const { orderNumber, customerName, totalAmount, items } = data;
         result = sendNewOrderEmail(email, orderNumber, customerName, totalAmount, items);
+        break;
+      case 'booking_status':
+        result = sendBookingStatusEmail(email, data);
         break;
       case 'general':
       default:
@@ -232,6 +235,65 @@ function sendGeneralOTP(email, otp) {
         <p style="color: #6b7280; font-size: 14px; text-align: center;">
           Kode OTP berlaku selama 10 menit.
         </p>
+      </div>
+    </div>
+  `;
+
+  return sendEmail(email, subject, htmlBody);
+}
+
+/**
+ * Escape customer-supplied text before it goes into an HTML email
+ */
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Tell the customer the restaurant accepted or rejected their website booking
+ * (subject "Booking Diterima" / "Booking Ditolak").
+ */
+function sendBookingStatusEmail(email, data) {
+  const accepted = data.accepted === true;
+  const restaurant = escapeHtml(data.restaurantName || 'Restoran');
+  const subject = (accepted ? 'Booking Diterima' : 'Booking Ditolak') + ' - ' + (data.restaurantName || '') + ' (' + data.orderNumber + ')';
+  const color = accepted ? '#16a34a' : '#dc2626';
+  const items = (data.items || [])
+    .map(function (item) { return '<li style="padding: 5px 0; border-bottom: 1px solid #e5e7eb;">' + escapeHtml(item) + '</li>'; })
+    .join('');
+  const rows = [
+    ['No. Booking', data.orderNumber],
+    ['Tipe', data.orderTypeLabel],
+    ['Meja', data.tableLabel],
+    ['Waktu', data.scheduleLabel],
+    ['Total (bayar di restoran)', 'Rp ' + Number(data.totalAmount || 0).toLocaleString('id-ID')]
+  ]
+    .filter(function (row) { return row[1]; })
+    .map(function (row) { return '<p style="margin: 5px 0;"><strong>' + row[0] + ':</strong> ' + escapeHtml(row[1]) + '</p>'; })
+    .join('');
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: ${CONFIG.PRIMARY_COLOR}; margin: 0;">${restaurant}</h1>
+      </div>
+      <div style="background: #f9fafb; border-radius: 8px; padding: 30px;">
+        <h2 style="color: ${color}; margin-top: 0;">${accepted ? '✅ Booking Diterima' : '❌ Booking Ditolak'}</h2>
+        <p style="color: #374151;">Halo ${escapeHtml(data.customerName || 'Pelanggan')},</p>
+        <p style="color: #374151;">${accepted
+          ? 'Booking Anda sudah dikonfirmasi oleh ' + restaurant + '. Sampai jumpa!'
+          : 'Mohon maaf, ' + restaurant + ' belum bisa menerima booking Anda.'}</p>
+        ${!accepted && data.reason ? '<p style="color: #374151;"><strong>Alasan:</strong> ' + escapeHtml(data.reason) + '</p>' : ''}
+        <div style="background: white; border-radius: 8px; padding: 20px; margin: 20px 0;">${rows}</div>
+        ${items ? '<h3 style="color: #374151; margin-bottom: 10px;">Pesanan:</h3><ul style="list-style: none; margin: 0; background: white; border-radius: 8px; padding: 15px;">' + items + '</ul>' : ''}
+      </div>
+      <div style="text-align: center; margin-top: 30px; color: #9ca3af; font-size: 12px;">
+        <p>Email ini dikirim otomatis oleh ${CONFIG.APP_NAME}.</p>
       </div>
     </div>
   `;

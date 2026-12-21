@@ -1,13 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { getActorWithPermission } from '@/lib/request-actor';
+import { PERMISSIONS } from '@/lib/permissions';
 
 export async function POST(request: NextRequest) {
   try {
-    const { orderId, paymentMethod, userId } = await request.json();
+    const actor = await getActorWithPermission(request, PERMISSIONS.MANAGE_ORDERS);
+    if (!actor) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
-    if (!orderId || !userId) {
+    const { orderId, paymentMethod } = await request.json();
+
+    if (!orderId) {
       return NextResponse.json(
-        { error: 'Order ID dan User ID diperlukan' },
+        { error: 'Order ID diperlukan' },
         { status: 400 }
       );
     }
@@ -25,6 +32,7 @@ export async function POST(request: NextRequest) {
       .from('orders')
       .select('*')
       .eq('id', orderId)
+      .eq('user_id', actor.ownerId)
       .single();
 
     if (orderError || !order) {

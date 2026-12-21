@@ -4,7 +4,11 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
+import { createClient } from '@supabase/supabase-js';
+
+// Supabase Auth password-reset flow: needs a client without the custom
+// accessToken option (lib/supabase), which disables supabase.auth.
+const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
 import Link from 'next/link';
 
 export default function ResetPasswordPage() {

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
 import OTPInput from '@/components/auth/OTPInput';
 
 export default function ForgotPasswordPage() {
@@ -36,24 +35,12 @@ export default function ForgotPasswordPage() {
     setError('');
 
     try {
-      // Check if email exists first
-      const { data: userData, error: userError } = await supabase
-        .from('users')
-        .select('id, full_name')
-        .eq('email', email)
-        .maybeSingle();
-
-      if (userError || !userData) {
-        throw new Error('Email tidak ditemukan dalam sistem kami');
-      }
-
       const response = await fetch('/api/otp/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
           type: 'forgot_password',
-          name: userData.full_name,
         }),
       });
 
@@ -137,7 +124,7 @@ export default function ForgotPasswordPage() {
       const response = await fetch('/api/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: newPassword }),
+        body: JSON.stringify({ email, password: newPassword, otp }),
       });
 
       const data = await response.json();

@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full Support Program | JetNote</title>
+<meta name="description" content="Program dukungan bisnis untuk pemilik usaha F&amp;B: bantuan cari karyawan, info bazar dan event investor, promosi bareng sesama anggota, kelas praktis, komunitas, dan peluang diinvestasi. Cek kecocokan usaha Anda dalam 3 menit.">
+<meta property="og:title" content="Usaha F&amp;B Anda punya potensi. Kami mau ikut membesarkannya.">
+<meta property="og:description" content="Karyawan, bazar, event investor, promosi bareng, kelas, komunitas, dan peluang diinvestasi. Cek kecocokan usaha Anda dalam 3 menit.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1C1A17">
+<link rel="icon" href="/favicon.ico">
+<style>
+/* Same tokens as the JetNote Pos landing page */
+:root{
+  --bg:#F4F2EE;--surface:#FBFAF8;--ink:#1C1A17;--muted:#5E5A54;--line:#D9D5CD;
+  --accent:#0F766E;--accent-d:#0B5F59;--accent-bg:#DCEBE8;
+  --coral:#E0594A;--coral-d:#C94A3C;--coral-l:#F0735F;--gold:#F2C14E;
+  --ok:#166534;--ok-bg:#DDEFE3;--warn:#8A4B0B;--warn-bg:#F7E6C4;--bad:#A32A1B;--bad-bg:#F9DAD6;
+  --dk:#1C1A17;--dk-2:#2A2723;--dk-line:#3A3631;--dk-muted:#B9B4AB;
+  --r-s:6px;--r-m:10px;--r-l:20px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-d:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:var(--font-d);margin:0;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.tn,output,td,.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0;border-top:1px solid var(--line)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:var(--r-s);z-index:50}
+.skip:focus{left:8px}
+
+/* header */
+.head{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(244,242,238,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px var(--font-d);letter-spacing:-.02em;text-decoration:none}
+.brand small{font:500 13px var(--font);color:var(--muted);letter-spacing:0}
+.mark{width:22px;height:22px;background:var(--accent);border-radius:4px;display:block;position:relative}
+.mark::after{content:"";position:absolute;left:6px;right:6px;top:6px;height:2px;background:#fff;box-shadow:0 5px 0 #fff}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.head-cta{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;min-height:44px;padding:0 14px;background:transparent;border:1px solid var(--line);border-radius:var(--r-s);font:500 15px var(--font);color:var(--ink);cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-s);font:500 16px var(--font);text-decoration:none;cursor:pointer;border:1px solid transparent;touch-action:manipulation;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-d)}
+.btn-c{background:var(--coral);color:#fff;border-color:var(--coral)}
+.btn-c:hover{background:var(--coral-d)}
+.btn-o{background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-o:hover{background:var(--ink);color:var(--bg)}
+.btn-ol{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ol:hover{background:#fff;color:var(--ink)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:15px}
+.btn-lg{min-height:56px;padding:0 28px;font-size:17px;font-weight:600;border-radius:999px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.eyebrow{font:600 13px var(--font);letter-spacing:.14em;color:var(--accent);margin:0 0 14px;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08}
+.sec-lead{color:var(--muted);margin-top:16px;font-size:18px;max-width:36em}
+.center{text-align:center;max-width:780px;margin:0 auto}
+.center .sec-lead{margin-left:auto;margin-right:auto}
+.hl{color:var(--coral)}
+.mark-u{background:linear-gradient(transparent 62%,rgba(242,193,78,.55) 62%);padding:0 .08em}
+
+/* hero (dark) */
+.hero{background:var(--dk);color:#F4F2EE;position:relative;overflow:hidden;padding:72px 0 0}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-320px;background:radial-gradient(closest-side,rgba(224,89,74,.38),transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;width:620px;height:620px;left:-260px;bottom:-300px;background:radial-gradient(closest-side,rgba(15,118,110,.45),transparent);pointer-events:none}
+.hero-g{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-bottom:64px}
+.live{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#F4F2EE;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:7px 14px 7px 12px;border-radius:999px;margin-bottom:22px}
+.live i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--coral-l)}
+.hero .lead{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--dk-muted);margin-top:22px;max-width:32em}
+.hero .lead b{color:#fff;font-weight:600}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.micro{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:14px;color:var(--dk-muted)}
+.micro span::before{content:"✓ ";color:#4ADE80;font-weight:700}
+
+/* hero card: sample result */
+.hcard{background:var(--surface);color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+.hcard-t{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 14px var(--font);color:var(--muted)}
+.hcard-t .tag{font:600 11.5px var(--font);letter-spacing:.06em;text-transform:uppercase;background:var(--warn-bg);color:var(--warn);padding:4px 8px;border-radius:4px}
+.hcard h3{font-size:22px;margin-top:12px;line-height:1.2}
+.hcard ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.hcard li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:500;background:#fff}
+.hcard li small{font:600 12.5px var(--font);color:var(--accent-d);white-space:nowrap}
+.hcard .sig{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--ink);color:#F4F2EE;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.hcard .sig b{color:var(--gold)}
+.hcard-wrap{position:relative}
+.sticker{position:absolute;z-index:2;top:-18px;left:-18px;background:var(--gold);color:var(--ink);font:700 13px var(--font);letter-spacing:.04em;padding:10px 14px;border-radius:999px;transform:rotate(-8deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.45)}
+
+/* ticker */
+.ticker{position:relative;z-index:1;border-top:1px solid var(--dk-line);background:var(--coral);color:#fff;overflow:hidden;white-space:nowrap}
+.ticker-in{display:inline-flex;gap:0;padding:14px 0;font:600 16px var(--font-d);letter-spacing:-.01em;animation:tick 38s linear infinite}
+.ticker-in span{padding:0 22px;display:inline-flex;align-items:center;gap:22px}
+.ticker-in span::after{content:"✦";opacity:.7}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* problem */
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.gap div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m);padding:24px}
+.gap b{display:block;font:600 19px/1.3 var(--font-d);letter-spacing:-.02em}
+.gap span{display:block;color:var(--muted);font-size:15.5px;margin-top:8px}
+.root{margin-top:40px;padding:24px 28px;border-left:4px solid var(--coral);background:var(--surface);border-radius:0 var(--r-m) var(--r-m) 0;font:600 clamp(20px,2.4vw,27px)/1.3 var(--font-d);letter-spacing:-.02em}
+.root small{display:block;font:400 16px var(--font);color:var(--muted);letter-spacing:0;margin-top:8px}
+
+/* benefits */
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.ben{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.ben:hover{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(28,26,23,.3)}
+.ben .ic{width:48px;height:48px;border-radius:14px;background:var(--accent-bg);color:var(--accent-d);display:flex;align-items:center;justify-content:center}
+.ben .ic svg{width:24px;height:24px}
+.ben h3{font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.ben p{color:var(--muted);font-size:15.5px}
+.ben .cls{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink)}
+.ben .cls b{color:var(--accent-d);font-weight:600}
+.ben-inv{grid-column:1/-1;background:var(--dk);color:#F4F2EE;border-color:var(--dk);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding:36px;position:relative;overflow:hidden}
+.ben-inv::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;background:radial-gradient(closest-side,rgba(242,193,78,.28),transparent)}
+.ben-inv>*{position:relative}
+.ben-inv h3{font-size:clamp(26px,3vw,34px);line-height:1.12}
+.ben-inv p{color:var(--dk-muted);font-size:16.5px;margin-top:12px}
+.ben-inv .ic{background:rgba(242,193,78,.16);color:var(--gold)}
+.ben-inv .pill{display:inline-block;font:700 12px var(--font);letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.inv-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}
+.inv-l li{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--dk-line);border-radius:14px;background:var(--dk-2);font-size:15.5px;line-height:1.4}
+.inv-l li i{font-style:normal;font-weight:700;color:var(--gold);flex:none}
+.inv-note{font-size:13px;color:var(--dk-muted);margin-top:4px}
+
+/* education spine */
+.spine{margin-top:56px;background:var(--accent-bg);border-radius:var(--r-l);padding:32px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.spine h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15}
+.spine p{color:var(--accent-d);margin-top:10px;font-size:16px}
+.flow{display:grid;gap:8px;font-size:15px}
+.flow div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center}
+.flow span{background:#fff;border-radius:10px;padding:10px 12px;font-weight:500}
+.flow em{font-style:normal;text-align:center;color:var(--accent);font-weight:700}
+
+/* flywheel */
+.fly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.fly-d{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.fly-d svg{width:100%;height:100%;display:block}
+.fly-pts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.fly-pts li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
+.fly-pts li>b{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:600 15px var(--font-d)}
+.fly-pts li div b{display:block;font:600 17px var(--font-d);letter-spacing:-.01em}
+.fly-pts li div span{color:var(--muted);font-size:15.5px}
+.spin{transform-origin:220px 220px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* quiz */
+.apply{background:var(--dk);color:#F4F2EE;border-top:0}
+.apply .eyebrow{color:var(--coral-l)}
+.apply .sec-lead{color:var(--dk-muted)}
+.quiz{max-width:760px;margin:44px auto 0;background:var(--surface);color:var(--ink);border-radius:28px;padding:36px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted);min-height:22px}
+.q-top button{background:none;border:0;padding:6px 0;font:500 14px var(--font);color:var(--muted);cursor:pointer}
+.q-top button:hover{color:var(--ink)}
+.bar{height:6px;border-radius:99px;background:var(--line);margin:12px 0 26px;overflow:hidden;transition:opacity .3s}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--coral));border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.bar.hide{opacity:0}
+.q fieldset{border:0;margin:0;padding:0;min-width:0}
+.q legend{font:600 clamp(22px,2.6vw,28px)/1.2 var(--font-d);letter-spacing:-.03em;padding:0;margin-bottom:6px}
+.q .help{color:var(--muted);font-size:15px;margin-bottom:20px}
+.js .q .step{display:none}
+.js .q .step.on{display:block;animation:stin .35s ease-out}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt>span{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:16px;line-height:1.3;transition:border-color .15s,background-color .15s,transform .12s}
+.opt>span small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.opt>span em{font-style:normal;font-size:22px;flex:none;width:28px;text-align:center}
+.opt:hover>span{border-color:#B9B4AB}
+.opt input:checked+span{border-color:var(--accent);background:var(--accent-bg);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.opt input[type=checkbox]+span::after{content:"";margin-left:auto;width:20px;height:20px;border-radius:6px;border:1.5px solid #B9B4AB;flex:none}
+.opt input[type=checkbox]:checked+span::after{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--accent)}
+.fld{display:grid;gap:6px;margin-bottom:16px}
+.fld label{font-weight:500;font-size:15.5px}
+.fld label small{color:var(--muted);font-weight:400}
+.fld input,.fld textarea{width:100%;font:400 16px var(--font);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.fld textarea{min-height:96px;resize:vertical;line-height:1.45}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.fld .ex{font-size:13.5px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.q-nav .btn{border-radius:999px}
+.q-err{color:var(--bad);font-size:14.5px;min-height:20px;margin-top:12px}
+.q-cheer{font-size:14px;color:var(--accent-d);font-weight:500}
+.nojs-note{font-size:14px;color:var(--muted);margin-bottom:16px}
+.js .nojs-note{display:none}
+
+/* result */
+.res{display:none}
+.res.on{display:block;animation:stin .4s ease-out}
+.res:focus{outline:none}
+.res-h{text-align:center}
+.res-h .conf{font-size:44px;line-height:1}
+.res-h h3{font-size:clamp(24px,3vw,32px);margin-top:10px;line-height:1.15}
+.res-h p{color:var(--muted);margin-top:8px}
+.match{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.match li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.match .rk{width:44px;height:44px;border-radius:12px;background:var(--accent-bg);color:var(--accent-d);display:flex;align-items:center;justify-content:center;font:700 16px var(--font-d)}
+.match li:first-child .rk{background:var(--coral);color:#fff}
+.match b{display:block;font:600 16.5px var(--font-d);letter-spacing:-.01em}
+.match span{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:2px}
+.match .m{font:700 14px var(--font);color:var(--accent-d);white-space:nowrap}
+.sigbox{margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--ink);color:#F4F2EE;display:grid;gap:6px}
+.sigbox small{font:600 12px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--dk-muted)}
+.sigbox b{font:600 19px var(--font-d);color:var(--gold);letter-spacing:-.01em}
+.sigbox span{font-size:14.5px;color:var(--dk-muted)}
+.meter{height:8px;background:var(--dk-line);border-radius:99px;overflow:hidden;margin:4px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.send{margin-top:22px;display:grid;gap:10px}
+.send .btn{width:100%;border-radius:999px}
+.send p{font-size:13.5px;color:var(--muted);text-align:center}
+.shr{margin-top:22px;padding:22px;border-radius:18px;border:1.5px dashed var(--coral);background:#FFF6F3;display:none}
+.shr.on{display:block;animation:stin .4s ease-out}
+.shr b{display:block;font:600 19px var(--font-d);letter-spacing:-.02em}
+.shr p{color:var(--muted);font-size:15px;margin-top:6px}
+.shr-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.shr-b .btn{border-radius:999px}
+.btn-wa{background:#25D366;color:#0B3D20;border-color:#25D366;font-weight:600}
+.btn-wa:hover{background:#1FB958}
+
+/* steps */
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:16px;counter-increment:s}
+.steps li::before{content:"0" counter(s);font:600 14px var(--font-d);color:var(--coral);display:block;margin-bottom:8px}
+.steps b{display:block;font:600 20px var(--font-d);letter-spacing:-.02em}
+.steps span{display:block;color:var(--muted);font-size:15.5px;margin-top:6px}
+
+/* mentors */
+.mentors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.mentor{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.mentor-h{display:flex;align-items:center;gap:16px}
+.mentor-h b{display:block;font:600 22px var(--font-d);letter-spacing:-.02em}
+.mentor-h small{display:block;color:var(--accent-d);font-size:14.5px;font-weight:500;margin-top:2px}
+.mentor p{color:var(--muted);font-size:16px;margin-top:18px}
+.mentor dl{margin:18px 0 0;display:grid;gap:0}
+.mentor dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.mentor dt{color:var(--muted)}
+.mentor dd{margin:0}
+.pav{position:relative;width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;flex:none}
+.pav b{font:600 26px var(--font-d);color:var(--accent-d)}
+.pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* face crop for the 1200x1600 portrait */
+.pav img.crop-jl{right:auto;bottom:auto;left:-65.38%;top:-57.69%;width:230.77%;height:auto;max-width:none}
+
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.fit>div{border-radius:var(--r-m);padding:26px;border:1px solid var(--line);background:var(--surface)}
+.fit h3{font-size:20px}
+.fit ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.fit li{display:flex;gap:10px;font-size:16px;line-height:1.45}
+.fit li i{font-style:normal;font-weight:700;flex:none;width:18px}
+.fit .yes i{color:var(--ok)}
+.fit .no{background:transparent}
+.fit .no i{color:var(--bad)}
+.fit .no li{color:var(--muted)}
+
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:44px;align-items:stretch}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px}
+.pc h3{font-size:24px}
+.pc .pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.pc .pr .tn{font:700 48px/1 var(--font-d);letter-spacing:-.03em}
+.pc .pr s{color:var(--muted);font-size:18px}
+.pc .pr small{color:var(--muted);font-size:15px}
+.pc p.d{color:var(--muted);font-size:15.5px}
+.pc ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.pc li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;line-height:1.4}
+.pc li svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:1px}
+.pc .btn{width:100%;margin-top:26px;border-radius:999px}
+.pc-free{background:var(--accent-bg);border-color:transparent}
+.pc-free .pr .tn{color:var(--accent-d)}
+.pc-pop{background:var(--dk);color:#F4F2EE;border-color:var(--dk);position:relative;box-shadow:0 30px 60px -24px rgba(28,26,23,.5)}
+.pc-pop p.d,.pc-pop .pr small,.pc-pop .pr s{color:var(--dk-muted)}
+.pc-pop li svg{color:var(--coral-l)}
+.pc-badge{position:absolute;top:-15px;left:30px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.1em;padding:7px 16px;border-radius:999px}
+
+/* faq */
+.faq{margin-top:36px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:600 19px var(--font-d);letter-spacing:-.02em;cursor:pointer;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px var(--font);color:var(--muted);transition:transform .25s}
+details[open] summary::after{content:"\2212";transform:rotate(180deg)}
+details p{color:var(--muted);padding:0 0 22px;max-width:44em}
+
+.cta-band{padding:96px 0;background:var(--coral);color:#fff;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;width:560px;height:560px;right:-160px;bottom:-280px;background:radial-gradient(closest-side,rgba(242,193,78,.5),transparent)}
+.cta-band .wrap{position:relative;z-index:1}
+.cta-band h2{font-size:clamp(34px,5.4vw,60px);max-width:15em;line-height:1.04}
+.cta-band .sec-lead{color:rgba(255,255,255,.88);max-width:36em}
+.btn-w{background:#fff;color:var(--ink);border-color:#fff}
+.btn-w:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.legal{font-size:13px;color:var(--muted);max-width:60em;padding:28px 0 0;line-height:1.5}
+.foot{background:var(--ink);color:#C9C5BD;padding:40px 0 48px;font-size:14px}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+.foot a{color:#E7E3DB}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+/* sticky mobile CTA */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--ink);color:#fff;border-radius:999px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.dock.on{transform:none}
+.dock span{font-size:14px;line-height:1.25}
+.dock span b{display:block;font-size:15px}
+.dock .btn{min-height:44px;border-radius:999px;flex:none}
+
+@media (max-width:900px){
+  .nav,.head-cta .btn-c{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  .nav.open a{padding:14px 0;border-top:1px solid var(--line);font-size:17px;color:var(--ink)}
+  .section,.cta-band{padding:64px 0}
+  .hero{padding-top:40px}
+  .hero-g,.fly,.spine,.ben-inv,.price{grid-template-columns:minmax(0,1fr);gap:36px}
+  .hcard{transform:none}
+  .gap,.bens,.mentors,.fit{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ben-inv{padding:28px 22px}
+  .dock{display:flex}
+  .foot{padding-bottom:96px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .quiz{padding:24px 18px;border-radius:22px}
+  .opts,.grid2{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .spine{padding:24px 18px}
+  .flow div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .flow em{transform:rotate(90deg)}
+  .mentor dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .match li{grid-template-columns:40px minmax(0,1fr)}
+  .match .m{grid-column:2}
+  .sticker{left:8px}
+  .pc{padding:28px 22px}
+}
+
+/* motion */
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes stin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+details[open]>p{animation:stin .3s ease-out}
+.nav.open{animation:drop .22s ease-out}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background-color .15s,border-color .15s,color .15s,transform .12s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:scale(.96)}
+  .opt:active>span{transform:scale(.98)}
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:var(--d,0s)}
+  .js .rv.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.rip{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<header class="head"><div class="wrap head-in">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>JetNote <small>Full Support Program</small></a>
+  <nav class="nav" id="nav" aria-label="Utama">
+    <a href="#dukungan">Dukungan</a><a href="#investasi">Investasi</a><a href="#promosi">Promosi bareng</a><a href="#cara">Cara kerja</a><a href="#harga">Biaya</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="head-cta"><a class="btn btn-c btn-sm" href="#ajukan" style="border-radius:999px">Cek kecocokan</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+</div></header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-g">
+    <div>
+      <p class="live"><i aria-hidden="true"></i>Pengajuan batch pertama dibuka</p>
+      <h1>Usaha F&amp;B Anda punya potensi. <em>Kami mau ikut membesarkannya.</em></h1>
+      <p class="lead">Bukan kursus. Ini <b>jaringan dukungan bisnis</b>: bantuan cari karyawan, info bazar dan event investor, promosi bareng sesama anggota, kelas praktis, dan untuk usaha yang paling siap, <b>peluang kami ikut berinvestasi</b>.</p>
+      <div class="cta-row">
+        <a class="btn btn-c btn-lg" href="#ajukan">Cek kecocokan usaha Anda →</a>
+        <a class="btn btn-ol btn-lg" href="#dukungan">Lihat dukungannya</a>
+      </div>
+      <p class="micro"><span>3 menit, kebanyakan tinggal klik</span><span>Gratis mengajukan</span><span>Langsung dapat rencana dukungan</span></p>
+    </div>
+    <div class="hcard-wrap rv" aria-hidden="true">
+      <span class="sticker">Contoh hasil ✦</span>
+      <div class="hcard">
+        <p class="hcard-t"><span>Rencana dukungan · Kedai Kopi, Bandung</span><span class="tag">Contoh</span></p>
+        <h3>Dukungan yang paling cocok untuk usaha ini</h3>
+        <ul>
+          <li>Promosi bareng anggota<small>98% cocok</small></li>
+          <li>Info bazar &amp; event<small>91% cocok</small></li>
+          <li>Bantuan rekrut barista<small>84% cocok</small></li>
+        </ul>
+        <p class="sig"><span>💡</span><span>Sinyal investasi: <b>berpotensi</b>, mulai dari rapikan laporan keuangan.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-in">
+    <span>Bantuan cari karyawan</span><span>Info bazar &amp; pop-up</span><span>Event investor</span><span>Promosi bareng anggota</span><span>Kelas praktis F&amp;B</span><span>Komunitas saling bantu</span><span>Peluang diinvestasi</span>
+    <span>Bantuan cari karyawan</span><span>Info bazar &amp; pop-up</span><span>Event investor</span><span>Promosi bareng anggota</span><span>Kelas praktis F&amp;B</span><span>Komunitas saling bantu</span><span>Peluang diinvestasi</span>
+  </div></div>
+</section>
+
+<!-- THE GAP -->
+<section class="section" id="masalah"><div class="wrap">
+  <div class="center rv">
+    <p class="eyebrow">Kenapa program ini ada</p>
+    <h2>Usaha yang tumbuh cepat jarang yang paling enak masakannya. Biasanya yang <span class="mark-u">punya akses</span>.</h2>
+  </div>
+  <div class="gap">
+    <div class="rv"><b>Akses ke orang yang tepat.</b><span>Karyawan yang bisa dipercaya, supplier yang jujur, penyelenggara bazar. Biasanya didapat dari kenalan.</span></div>
+    <div class="rv" style="--d:.05s"><b>Akses ke pembeli baru.</b><span>Iklan mahal dan algoritma berubah tiap bulan. Rekomendasi dari sesama pelaku usaha jauh lebih dipercaya.</span></div>
+    <div class="rv" style="--d:.1s"><b>Akses ke modal.</b><span>Investor jarang datang ke warung. Mereka datang ke event yang tidak pernah Anda dengar.</span></div>
+  </div>
+  <p class="root rv">Kami bukakan aksesnya, lalu ajari cara memanfaatkannya.<small>Dukungan dulu, ilmunya menyusul tepat saat Anda butuh.</small></p>
+</div></section>
+
+<!-- BENEFITS -->
+<section class="section" id="dukungan"><div class="wrap">
+  <div class="center rv">
+    <p class="eyebrow">Yang Anda dapat</p>
+    <h2>Tujuh jalur dukungan. Satu tim di belakang Anda.</h2>
+    <p class="sec-lead">Setiap dukungan datang dengan kelas singkat yang terkait, supaya Anda tidak cuma dapat peluang, tapi juga siap mengambilnya.</p>
+  </div>
+  <div class="bens">
+    <article class="ben rv">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+      <h3>Bantuan cari karyawan</h3>
+      <p>Lowongan Anda kami sebarkan ke jaringan JetNote dan grup anggota. Kandidat yang dikenal sesama pemilik usaha lebih mudah dipercaya.</p>
+      <p class="cls"><b>Kelas terkait:</b> rekrut, latih, dan pertahankan karyawan</p>
+    </article>
+    <article class="ben rv" style="--d:.05s">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l1.5-5h15L21 10M3 10v10h18V10M3 10c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/></svg></span>
+      <h3>Info bazar &amp; pop-up</h3>
+      <p>Jadwal bazar, festival kuliner, dan pop-up yang cocok untuk usaha Anda, dibagikan rutin ke anggota sebelum slotnya penuh.</p>
+      <p class="cls"><b>Kelas terkait:</b> hitung modal dan target jualan di bazar</p>
+    </article>
+    <article class="ben rv" style="--d:.1s">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16V9M11 16V5M16 16v-5M21 16V8"/></svg></span>
+      <h3>Info event investor</h3>
+      <p>Pitching day, demo day, program pendanaan UMKM, dan pertemuan investor yang relevan untuk F&amp;B, langsung ke anggota.</p>
+      <p class="cls"><b>Kelas terkait:</b> laporan keuangan sederhana dan cara pitching</p>
+    </article>
+    <article class="ben rv">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M16 6l-4-4-4 4M12 2v13"/></svg></span>
+      <h3>Promosi bareng anggota</h3>
+      <p>Anggota saling merekomendasikan di Instagram, TikTok, dan WhatsApp, saat memang relevan. Satu unggahan Anda, dibalas oleh banyak akun lain.</p>
+      <p class="cls"><b>Kelas terkait:</b> konten jualan dan foto menu pakai HP</p>
+    </article>
+    <article class="ben rv" style="--d:.05s">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></span>
+      <h3>Komunitas saling bantu</h3>
+      <p>Tempat bertanya soal supplier, harga sewa, karyawan, sampai izin usaha. Dijawab oleh orang yang sudah pernah mengalaminya. Akses seumur hidup.</p>
+      <p class="cls"><b>Kelas terkait:</b> sesi berbagi bulanan antar anggota</p>
+    </article>
+    <article class="ben rv" style="--d:.1s">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 22h13v-4"/></svg></span>
+      <h3>Kelas praktis F&amp;B</h3>
+      <p>HPP dan harga menu, kontrol stok, SOP dapur, pelayanan. Dari manajer restoran yang menjalankannya setiap hari. Bisa diikuti kapan saja.</p>
+      <p class="cls"><b>Termasuk:</b> setup JetNote Pos dan tools AI versi pro</p>
+    </article>
+
+    <article class="ben ben-inv rv" id="investasi">
+      <div>
+        <span class="pill">Jalur investasi</span>
+        <span class="ic" style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+        <h3>Untuk usaha yang paling siap, kami bisa ikut jadi investornya.</h3>
+        <p>Dari setiap batch, tim kami memilih beberapa usaha anggota untuk dibahas lebih dalam. Kalau cocok, kami pertimbangkan berinvestasi langsung, atau menghubungkan Anda dengan investor dari jaringan kami.</p>
+        <p class="inv-note" style="margin-top:16px">Tidak semua anggota diinvestasi, dan tidak ada jaminan. Tapi semua anggota dibantu jadi lebih siap diinvestasi.</p>
+      </div>
+      <ul class="inv-l">
+        <li><i>01</i><span><b>Yang kami lihat:</b> pembeli yang kembali lagi, angka yang tercatat rapi, dan pemilik yang mau belajar.</span></li>
+        <li><i>02</i><span><b>Bukan soal ukuran.</b> Warung dengan sistem rapi bisa lebih menarik dari restoran besar yang berantakan.</span></li>
+        <li><i>03</i><span><b>Kelas kesiapan investasi:</b> laporan keuangan, valuasi sederhana, dan cara bicara dengan investor.</span></li>
+        <li><i>04</i><span><b>Mulai dari form singkat di bawah.</b> Jawaban Anda jadi bahan pertama kami.</span></li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="spine rv">
+    <div>
+      <p class="eyebrow" style="color:var(--accent-d)">Edukasi jadi penghubungnya</p>
+      <h3>Peluang tanpa kesiapan cuma lewat. Karena itu setiap dukungan disertai kelasnya.</h3>
+      <p>Belajar tepat saat Anda butuh, bukan materi panjang yang ditonton lalu dilupakan.</p>
+    </div>
+    <div class="flow" aria-label="Pasangan dukungan dan kelas">
+      <div><span>Dapat info bazar</span><em>→</em><span>Kelas hitung modal bazar</span></div>
+      <div><span>Buka lowongan</span><em>→</em><span>Kelas latih karyawan baru</span></div>
+      <div><span>Dipromosikan anggota</span><em>→</em><span>Kelas ubah pengunjung jadi langganan</span></div>
+      <div><span>Diundang event investor</span><em>→</em><span>Kelas pitching &amp; laporan keuangan</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- FLYWHEEL -->
+<section class="section" id="promosi"><div class="wrap fly">
+  <div class="fly-d rv" aria-hidden="true">
+    <svg viewBox="0 0 440 440">
+      <circle cx="220" cy="220" r="150" fill="none" stroke="#D9D5CD" stroke-width="2" stroke-dasharray="4 8"/>
+      <g class="spin">
+        <circle cx="220" cy="70" r="7" fill="#E0594A"/><circle cx="370" cy="220" r="7" fill="#0F766E"/><circle cx="220" cy="370" r="7" fill="#E0594A"/><circle cx="70" cy="220" r="7" fill="#0F766E"/>
+      </g>
+      <circle cx="220" cy="220" r="74" fill="#1C1A17"/>
+      <text x="220" y="214" text-anchor="middle" fill="#F4F2EE" font-size="17" font-weight="600" font-family="-apple-system,Segoe UI,Roboto,sans-serif">Usaha</text>
+      <text x="220" y="236" text-anchor="middle" fill="#F2C14E" font-size="17" font-weight="600" font-family="-apple-system,Segoe UI,Roboto,sans-serif">Anda</text>
+      <g font-family="-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="600" fill="#1C1A17">
+        <rect x="150" y="18" width="140" height="36" rx="18" fill="#FBFAF8" stroke="#D9D5CD"/><text x="220" y="41" text-anchor="middle">Kedai kopi</text>
+        <rect x="318" y="160" width="112" height="36" rx="18" fill="#FBFAF8" stroke="#D9D5CD"/><text x="374" y="183" text-anchor="middle">Bakery</text>
+        <rect x="150" y="386" width="140" height="36" rx="18" fill="#FBFAF8" stroke="#D9D5CD"/><text x="220" y="409" text-anchor="middle">Katering</text>
+        <rect x="10" y="244" width="120" height="36" rx="18" fill="#FBFAF8" stroke="#D9D5CD"/><text x="70" y="267" text-anchor="middle">Warung</text>
+      </g>
+      <g stroke="#E0594A" stroke-width="2" fill="none" stroke-linecap="round"><path d="M220 58v76M306 196h-60M220 382v-86M130 262l60-26"/></g>
+    </svg>
+  </div>
+  <div>
+    <p class="eyebrow rv">Promosi bareng anggota</p>
+    <h2 class="rv">Setiap anggota baru memperluas jangkauan Anda.</h2>
+    <p class="sec-lead rv">Pengikut Anda mungkin cuma ratusan. Gabungan pengikut seluruh anggota bisa puluhan ribu. Promosi bareng membuat jangkauan itu bisa dipakai semua anggota.</p>
+    <ul class="fly-pts">
+      <li class="rv"><b>1</b><div><b>Relevan, bukan spam</b><span>Kedai kopi merekomendasikan bakery tetangga, katering merekomendasikan dessert. Hanya saat cocok untuk pengikutnya.</span></div></li>
+      <li class="rv" style="--d:.05s"><b>2</b><div><b>Saling balas</b><span>Anda bantu promosikan anggota lain, anggota lain bantu promosikan Anda. Tim kami yang atur pasangannya.</span></div></li>
+      <li class="rv" style="--d:.1s"><b>3</b><div><b>Makin ramai, makin luas</b><span>Ajak sesama pemilik F&amp;B yang Anda kenal. Setiap anggota baru adalah akun baru yang bisa merekomendasikan Anda.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- APPLY / QUIZ -->
+<section class="section apply" id="ajukan"><div class="wrap">
+  <div class="center rv">
+    <p class="eyebrow">Cek kecocokan · 3 menit</p>
+    <h2>Ceritakan usaha Anda. Kami cocokkan dengan dukungan yang paling berdampak.</h2>
+    <p class="sec-lead">Bukan proposal investor. Cukup jawab apa adanya, kebanyakan tinggal klik. Di akhir, Anda langsung melihat rencana dukungan untuk usaha Anda.</p>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <form class="q" id="q" novalidate>
+      <div class="q-top"><span id="q-count" aria-live="polite"></span><button type="button" id="q-back" hidden>← Kembali</button></div>
+      <div class="bar hide" id="q-bar" aria-hidden="true"><i></i></div>
+      <p class="nojs-note">Isi semua pertanyaan di bawah, lalu tekan Kirim.</p>
+
+      <div class="step" data-step="type"><fieldset>
+        <legend>Usaha Anda jenisnya apa?</legend>
+        <p class="help">Pilih yang paling mendekati.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="type" value="Restoran"><span><em>🍽️</em>Restoran</span></label>
+          <label class="opt"><input type="radio" name="type" value="Kafe / kedai kopi"><span><em>☕</em>Kafe / kedai kopi</span></label>
+          <label class="opt"><input type="radio" name="type" value="Warung / kaki lima"><span><em>🍜</em>Warung / kaki lima</span></label>
+          <label class="opt"><input type="radio" name="type" value="Bakery / dessert"><span><em>🥐</em>Bakery / dessert</span></label>
+          <label class="opt"><input type="radio" name="type" value="Katering / cloud kitchen"><span><em>🍱</em>Katering / cloud kitchen</span></label>
+          <label class="opt"><input type="radio" name="type" value="Usaha rumahan / frozen food"><span><em>🏠</em>Rumahan / frozen food</span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="step" data-step="stage"><fieldset>
+        <legend>Sudah berjalan berapa lama?</legend>
+        <p class="help">Usaha yang masih persiapan juga boleh mengajukan.</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="stage" value="Masih ide / persiapan" data-s="0"><span><em>🌱</em>Masih ide / persiapan</span></label>
+          <label class="opt"><input type="radio" name="stage" value="Kurang dari 1 tahun" data-s="1"><span><em>🚀</em>Kurang dari 1 tahun</span></label>
+          <label class="opt"><input type="radio" name="stage" value="1 sampai 3 tahun" data-s="2"><span><em>📈</em>1 sampai 3 tahun</span></label>
+          <label class="opt"><input type="radio" name="stage" value="Lebih dari 3 tahun" data-s="3"><span><em>🏆</em>Lebih dari 3 tahun</span></label>
+          <label class="opt"><input type="radio" name="stage" value="Sudah punya cabang" data-s="3"><span><em>🏬</em>Sudah punya cabang</span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="step" data-step="omzet"><fieldset>
+        <legend>Kira-kira omzet per bulan?</legend>
+        <p class="help">Perkiraan saja. Hanya dibaca tim kami.</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="omzet" value="Di bawah Rp15 juta" data-s="0"><span>Di bawah Rp15 juta</span></label>
+          <label class="opt"><input type="radio" name="omzet" value="Rp15 – 50 juta" data-s="1"><span>Rp15 – 50 juta</span></label>
+          <label class="opt"><input type="radio" name="omzet" value="Rp50 – 150 juta" data-s="2"><span>Rp50 – 150 juta</span></label>
+          <label class="opt"><input type="radio" name="omzet" value="Di atas Rp150 juta" data-s="3"><span>Di atas Rp150 juta</span></label>
+          <label class="opt"><input type="radio" name="omzet" value="Belum tahu pasti" data-s="0"><span>Belum tahu pasti <small>(ini juga yang bisa kami bantu)</small></span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="step" data-step="pain"><fieldset>
+        <legend>Apa yang paling bikin pusing sekarang?</legend>
+        <p class="help">Pilih sampai 3.</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="pain" value="staff"><span>Cari &amp; pertahankan karyawan</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="sepi"><span>Pembeli kurang / sepi</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="modal"><span>Butuh modal tambahan</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="ops"><span>Kas, stok &amp; HPP berantakan</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="sosmed"><span>Promosi &amp; media sosial</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="ekspansi"><span>Bingung cara ekspansi</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="sendiri"><span>Tidak ada teman diskusi</span></label>
+          <label class="opt"><input type="checkbox" name="pain" value="lelah"><span>Semua harus saya sendiri</span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="step" data-step="plan"><fieldset>
+        <legend>Dalam 12 bulan ke depan, Anda ingin…</legend>
+        <p class="help">Pilih satu yang paling penting.</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="plan" value="Usaha lebih rapi dan stabil" data-s="0"><span><em>🧹</em>Usaha lebih rapi dan stabil</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Omzet naik, pelanggan bertambah" data-s="1"><span><em>🔥</em>Omzet naik, pelanggan bertambah</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Buka cabang / lokasi baru" data-s="2"><span><em>📍</em>Buka cabang / lokasi baru</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Franchise / kemitraan" data-s="2"><span><em>🤝</em>Franchise / kemitraan</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Dapat investor" data-s="3"><span><em>💰</em>Dapat investor</span></label>
+        </div>
+      </fieldset></div>
+
+      <div class="step" data-step="model"><fieldset>
+        <legend>Ceritakan singkat usaha Anda.</legend>
+        <p class="help">2–3 kalimat cukup. Ini yang paling kami perhatikan.</p>
+        <div class="fld"><label for="f-model">Jual apa, ke siapa, dan lewat mana?</label>
+          <textarea id="f-model" name="model" maxlength="600" placeholder="Contoh: Ayam geprek Rp18rb untuk mahasiswa. 60% dine-in, sisanya GoFood. Ramai jam makan siang."></textarea></div>
+        <div class="fld"><label for="f-goal">Apa rencana terdekat, dan apa yang dibutuhkan? <small>(opsional)</small></label>
+          <textarea id="f-goal" name="goal" maxlength="600" placeholder="Contoh: Mau buka cabang dekat kampus kedua, butuh sekitar Rp80 juta dan 3 karyawan."></textarea></div>
+      </fieldset></div>
+
+      <div class="step" data-step="contact"><fieldset>
+        <legend>Terakhir: ke mana kami menghubungi Anda?</legend>
+        <p class="help">Setelah ini rencana dukungan Anda langsung muncul.</p>
+        <div class="grid2">
+          <div class="fld"><label for="f-name">Nama Anda</label><input id="f-name" name="name" autocomplete="name" maxlength="80"></div>
+          <div class="fld"><label for="f-biz">Nama usaha</label><input id="f-biz" name="biz" autocomplete="organization" maxlength="80"></div>
+          <div class="fld"><label for="f-city">Kota</label><input id="f-city" name="city" autocomplete="address-level2" maxlength="60"></div>
+          <div class="fld"><label for="f-wa">No. WhatsApp</label><input id="f-wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="08…"></div>
+          <div class="fld"><label for="f-ig">Instagram usaha <small>(opsional)</small></label><input id="f-ig" name="ig" maxlength="60" placeholder="@namausaha"><span class="ex">Untuk promosi bareng anggota.</span></div>
+          <div class="fld"><label for="f-ref">Diajak oleh <small>(opsional)</small></label><input id="f-ref" name="ref" maxlength="80" placeholder="Nama / usaha yang mengajak"></div>
+        </div>
+      </fieldset></div>
+
+      <p class="q-err" id="q-err" role="alert"></p>
+      <div class="q-nav">
+        <span class="q-cheer" id="q-cheer" aria-live="polite"></span>
+        <button type="submit" class="btn btn-c" id="q-next">Lanjut →</button>
+      </div>
+    </form>
+
+    <div class="res" id="res" tabindex="-1">
+      <div class="res-h">
+        <div class="conf" aria-hidden="true">🎉</div>
+        <h3 id="res-title">Rencana dukungan untuk usaha Anda</h3>
+        <p id="res-sub"></p>
+      </div>
+      <ol class="match" id="res-list"></ol>
+      <div class="sigbox">
+        <small>Sinyal awal jalur investasi</small>
+        <b id="res-sig"></b>
+        <div class="meter" aria-hidden="true"><i id="res-meter"></i></div>
+        <span id="res-sig-d"></span>
+      </div>
+      <div class="send">
+        <a class="btn btn-c btn-lg" id="res-send" href="#">Kirim pengajuan ke tim JetNote</a>
+        <p>Aplikasi email Anda terbuka dengan semua jawaban sudah terisi. Tinggal tekan kirim. Kami balas dalam 3 hari kerja.</p>
+      </div>
+      <div class="shr" id="shr">
+        <b>Satu langkah lagi untuk jangkauan yang lebih luas.</b>
+        <p>Promosi bareng makin kuat kalau anggotanya banyak. Ajak sesama pemilik F&amp;B yang Anda kenal. Pengajuan yang menyebut nama Anda sebagai pengajak kami tandai, dan Anda kami prioritaskan dalam putaran promosi bareng pertama.</p>
+        <div class="shr-b">
+          <a class="btn btn-wa" id="shr-wa" href="#" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>
+          <button type="button" class="btn btn-o" id="shr-copy">Salin link ajakan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="cara"><div class="wrap">
+  <h2 class="rv">Setelah Anda mengajukan.</h2>
+  <ol class="steps">
+    <li class="rv"><b>Isi form 3 menit</b><span>Langsung dapat rencana dukungan yang cocok untuk usaha Anda.</span></li>
+    <li class="rv" style="--d:.05s"><b>Ngobrol 15 menit</b><span>Tim kami menghubungi lewat WhatsApp untuk kenalan dan memastikan kecocokan.</span></li>
+    <li class="rv" style="--d:.1s"><b>Masuk program</b><span>Komunitas, info bazar dan event, promosi bareng, kelas, dan setup JetNote Pos dibuka.</span></li>
+    <li class="rv" style="--d:.15s"><b>Jalur investasi</b><span>Usaha yang paling siap diajak sesi pendalaman bersama tim kami.</span></li>
+  </ol>
+</div></section>
+
+<!-- TEAM -->
+<section class="section" id="tim"><div class="wrap">
+  <h2 class="rv">Orang-orang yang akan mendukung usaha Anda.</h2>
+  <p class="sec-lead rv">Satu menjalankan restoran setiap hari. Satu membangun sistem, produk, dan berpengalaman di dunia investasi.</p>
+  <div class="mentors">
+    <article class="mentor rv">
+      <div class="mentor-h"><span class="pav"><img src="/team/reynald.jpg" alt="Foto Reynald Febryanto" loading="lazy" onerror="this.remove()"><b aria-hidden="true">RF</b></span><div><b>Reynald Febryanto</b><small>Operasional &amp; manajemen F&amp;B</small></div></div>
+      <p>Manajer salah satu restoran pempek populer dengan banyak cabang di Lampung, dan Head Executive Furmily cabang Indonesia. Setiap hari ia mengurus hal yang sama dengan Anda: stok, karyawan, pelanggan, dan angka di akhir bulan.</p>
+      <dl>
+        <div><dt>Sekarang</dt><dd>Manajer restoran pempek multi-cabang, Lampung · Head Executive Furmily Indonesia</dd></div>
+        <div><dt>Pendidikan</dt><dd>Bachelor of Entrepreneurship, Business Administration &amp; Management, Taylor's University</dd></div>
+        <div><dt>Sertifikasi</dt><dd>Brevet Pajak A, B, dan C</dd></div>
+        <div><dt>Membantu</dt><dd>HPP &amp; harga menu, operasional, karyawan, laporan keuangan</dd></div>
+      </dl>
+    </article>
+    <article class="mentor rv" style="--d:.06s">
+      <div class="mentor-h"><span class="pav"><img class="crop-jl" src="/team/jethro.jpg" alt="Foto Jethro Lim" loading="lazy" onerror="this.remove()"><b aria-hidden="true">JL</b></span><div><b>Jethro Lim</b><small>Sistem, pertumbuhan &amp; investasi</small></div></div>
+      <p>Software engineer dan marketer, pendiri InstructJet dan pembuat JetNote Pos. Berpengalaman di firma investasi dan private equity, ia membantu usaha F&amp;B membangun sistem yang membuatnya siap tumbuh dan siap dilirik investor.</p>
+      <dl>
+        <div><dt>Sekarang</dt><dd>Founder InstructJet &amp; COO of Resilio Partners</dd></div>
+        <div><dt>Pendidikan</dt><dd>B.S. Computer Science, BINUS University</dd></div>
+        <div><dt>Pengalaman</dt><dd>Resilio Partners, Caprae Capital Partners, SaaSquatch Leads, Alfagift</dd></div>
+        <div><dt>Membantu</dt><dd>Promosi digital, AI untuk usaha, sistem, kesiapan investasi</dd></div>
+      </dl>
+    </article>
+  </div>
+</div></section>
+
+<!-- FIT -->
+<section class="section"><div class="wrap">
+  <h2 class="rv">Kami mencari pemilik usaha yang…</h2>
+  <div class="fit">
+    <div class="yes rv"><h3>Cocok kalau Anda</h3><ul>
+      <li><i>✓</i>Punya usaha F&amp;B, besar atau kecil, atau sedang serius mempersiapkannya</li>
+      <li><i>✓</i>Ingin tumbuh, entah lebih ramai, buka cabang, atau mencari investor</li>
+      <li><i>✓</i>Mau saling bantu dan saling promosi dengan sesama anggota</li>
+      <li><i>✓</i>Terbuka belajar dan mencoba cara baru</li>
+    </ul></div>
+    <div class="no rv" style="--d:.06s"><h3>Kurang cocok kalau Anda</h3><ul>
+      <li><i>✕</i>Hanya mencari dana tanpa mau membenahi usaha</li>
+      <li><i>✕</i>Ingin dipromosikan tanpa mau mempromosikan anggota lain</li>
+      <li><i>✕</i>Mencari cara cepat kaya</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="section" id="harga"><div class="wrap">
+  <div class="center rv"><p class="eyebrow">Biaya</p><h2>Mengajukan gratis. Keanggotaan lebih murah dari sekali ikut bazar.</h2></div>
+  <div class="price">
+    <article class="pc pc-free rv">
+      <h3>Cek kecocokan</h3>
+      <p class="pr"><span class="tn">Gratis</span></p>
+      <p class="d">Tanpa komitmen. Anda tetap dapat rencana dukungannya.</p>
+      <ul>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rencana dukungan sesuai usaha Anda</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sinyal awal kesiapan investasi</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Obrolan 15 menit dengan tim kami</li>
+      </ul>
+      <a class="btn btn-p" href="#ajukan">Mulai cek kecocokan</a>
+    </article>
+    <article class="pc pc-pop rv" style="--d:.06s">
+      <span class="pc-badge">SETELAH DITERIMA</span>
+      <h3>Anggota Full Support</h3>
+      <p class="pr"><span class="tn">Rp149K</span><small>sekali bayar · 3 bulan pertama</small></p>
+      <p class="d">Komunitas tetap terbuka seumur hidup. ≈ Rp1.656 per hari.</p>
+      <ul>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bantuan cari karyawan</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Info bazar, pop-up &amp; event investor</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Promosi bareng anggota</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Komunitas saling bantu, seumur hidup</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kelas praktis F&amp;B, kapan saja</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kesempatan masuk jalur investasi</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Bonus: JetNote Pos + Claude Cowork, GPT 6 Astra, InstructJet versi pro</li>
+      </ul>
+      <a class="btn btn-c" href="#ajukan">Ajukan usaha saya</a>
+    </article>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="section" id="faq"><div class="wrap">
+  <h2 class="rv">Jawaban jujur.</h2>
+  <div class="faq rv">
+    <details><summary>Apakah kalau mendaftar pasti diinvestasi?</summary><p>Tidak. Investasi hanya untuk sebagian kecil anggota yang menurut kami paling siap, setelah pembahasan lebih dalam. Yang pasti: semua anggota dapat dukungan bisnis dan dibantu menjadi lebih siap diinvestasi, oleh kami atau investor lain.</p></details>
+    <details><summary>Usaha saya kecil. Masih bisa mengajukan?</summary><p>Bisa, dan banyak dukungan yang justru paling terasa untuk usaha kecil: promosi bareng, info bazar, dan bantuan cari karyawan. Yang kami lihat bukan ukuran, tapi arah dan kemauan untuk tumbuh.</p></details>
+    <details><summary>Data usaha saya aman?</summary><p>Jawaban Anda hanya dibaca tim JetNote untuk menilai kecocokan dan menyiapkan dukungan. Kami tidak membagikan angka usaha Anda ke anggota lain atau pihak luar tanpa izin Anda.</p></details>
+    <details><summary>Promosi bareng itu wajib posting setiap hari?</summary><p>Tidak. Anda hanya merekomendasikan anggota yang relevan untuk pengikut Anda, dengan jadwal yang wajar. Tim kami yang mengatur pasangan promosinya supaya adil untuk semua.</p></details>
+    <details><summary>Bagaimana info bazar dan event investor dibagikan?</summary><p>Lewat grup anggota dan rekap rutin dari tim kami, lengkap dengan cara daftar dan kelas singkat supaya Anda siap ikut.</p></details>
+    <details><summary>Lalu kelas manajemennya masih ada?</summary><p>Masih. Kelas HPP, stok, SOP, pelayanan, konten, sampai laporan keuangan tetap tersedia dan bisa diikuti kapan saja. Bedanya, sekarang kelasnya dipasangkan dengan dukungan yang sedang Anda pakai.</p></details>
+    <details><summary>Kenapa ada biaya Rp149.000?</summary><p>Supaya yang bergabung benar-benar serius, dan supaya kami bisa menjalankan komunitas, kelas, dan setup JetNote Pos dengan layak. Mengajukan dan mendapat rencana dukungan tetap gratis.</p></details>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="cta-band"><div class="wrap rv">
+  <h2>Usaha yang besar dulu juga pernah sekecil usaha Anda sekarang.</h2>
+  <p class="sec-lead">Bedanya, mereka menemukan orang yang tepat lebih cepat. Mulai dengan 3 menit hari ini.</p>
+  <div class="cta-row"><a class="btn btn-w btn-lg" href="#ajukan">Cek kecocokan usaha saya →</a><a class="btn btn-ol btn-lg" href="mailto:jetnote.id@gmail.com?subject=Pertanyaan%20Full%20Support%20Program">Tanya dulu lewat email</a></div>
+</div></section>
+<div class="wrap"><p class="legal">Informasi di halaman ini bukan penawaran atau ajakan untuk membeli efek atau produk investasi. Keputusan investasi apa pun sepenuhnya kewenangan tim JetNote dan/atau investor terkait setelah proses penilaian, tidak dijamin, dan akan diatur dalam perjanjian tersendiri. Info bazar dan event berasal dari penyelenggara masing-masing.</p></div>
+</main>
+
+<footer class="foot" style="margin-top:28px"><div class="wrap foot-in">
+  <span>&copy; 2026 JetNote. Full Support Program.</span>
+  <nav aria-label="Footer"><a href="/">JetNote Pos</a><a href="#tim">Tim</a><a href="#faq">FAQ</a><a href="/#syarat">Syarat Layanan</a><a href="/#privasi">Kebijakan Privasi</a><a href="mailto:jetnote.id@gmail.com">jetnote.id@gmail.com</a></nav>
+</div></footer>
+
+<div class="dock" id="dock"><span><b>Cek kecocokan usaha Anda</b>Gratis · 3 menit</span><a class="btn btn-c" href="#ajukan">Mulai →</a></div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var EMAIL='jetnote.id@gmail.com';
+  var PAGE=location.origin+location.pathname;
+
+  // ripple
+  if(!reduce)document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest&&e.target.closest('.btn,.menu-btn');
+    if(!b)return;
+    var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');
+    s.className='rip';s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+    b.appendChild(s);setTimeout(function(){s.remove()},600);
+  });
+
+  // mobile menu
+  var mb=$('.menu-btn'),nav=$('#nav');
+  if(mb&&nav){
+    var close=function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'};
+    mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Tutup':'Menu'});
+    $$('a',nav).forEach(function(a){a.addEventListener('click',close)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open'))close()});
+  }
+
+  // reveal on scroll
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('in')});
+
+  // sticky mobile CTA: show after the hero, hide while the form is on screen
+  var dock=$('#dock'),heroOut=false,quizIn=false;
+  var upd=function(){dock.classList.toggle('on',heroOut&&!quizIn)};
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){heroOut=!es[0].isIntersecting;upd()}).observe($('.hero'));
+    new IntersectionObserver(function(es){quizIn=es[0].isIntersecting;upd()}).observe($('#ajukan'));
+  }
+
+  // ---- support-match quiz ----
+  var SERVICES={
+    promo:{t:'Promosi bareng anggota',c:'Kelas konten jualan & foto menu'},
+    bazaar:{t:'Info bazar & pop-up',c:'Kelas hitung modal & target bazar'},
+    job:{t:'Bantuan cari karyawan',c:'Kelas rekrut & latih karyawan'},
+    events:{t:'Info event investor',c:'Kelas pitching & laporan keuangan'},
+    invest:{t:'Jalur investasi JetNote',c:'Kelas kesiapan investasi'},
+    community:{t:'Komunitas saling bantu',c:'Sesi berbagi bulanan antar anggota'},
+    edu:{t:'Kelas praktis F&B + JetNote Pos',c:'HPP, stok, SOP & tutup shift'}
+  };
+  // challenge -> [service, points, reason]
+  var PAIN={
+    staff:{l:'Cari & pertahankan karyawan',s:[['job',3,'karyawan jadi tantangan utama Anda'],['edu',1]]},
+    sepi:{l:'Pembeli kurang / sepi',s:[['promo',3,'Anda butuh pembeli baru'],['bazaar',2,'bazar mempertemukan Anda dengan pembeli baru'],['community',1]]},
+    modal:{l:'Butuh modal tambahan',s:[['invest',3,'Anda butuh modal tambahan'],['events',3,'Anda butuh akses ke pemodal']]},
+    ops:{l:'Kas, stok & HPP berantakan',s:[['edu',3,'kas, stok, dan HPP perlu dirapikan'],['invest',0]]},
+    sosmed:{l:'Promosi & media sosial',s:[['promo',3,'promosi jadi pekerjaan rumah terbesar'],['edu',1]]},
+    ekspansi:{l:'Bingung cara ekspansi',s:[['invest',2,'Anda siap ekspansi'],['events',2,'ekspansi biasanya butuh mitra'],['community',1]]},
+    sendiri:{l:'Tidak ada teman diskusi',s:[['community',3,'Anda butuh teman diskusi sesama pemilik']]},
+    lelah:{l:'Semua harus saya sendiri',s:[['job',2,'Anda butuh tim yang bisa diandalkan'],['edu',2,'sistem dan SOP bisa mengurangi beban Anda']]}
+  };
+  var PLAN={
+    'Usaha lebih rapi dan stabil':[['edu',2,'target Anda usaha yang rapi'],['community',1]],
+    'Omzet naik, pelanggan bertambah':[['promo',2,'target Anda menambah pelanggan'],['bazaar',2]],
+    'Buka cabang / lokasi baru':[['invest',2,'Anda berencana buka cabang'],['job',1],['events',1]],
+    'Franchise / kemitraan':[['invest',2,'Anda berencana franchise'],['events',2]],
+    'Dapat investor':[['invest',3,'Anda sedang mencari investor'],['events',3,'Anda sedang mencari investor']]
+  };
+
+  var form=$('#q'),steps=$$('.step',form),cur=0;
+  var next=$('#q-next'),back=$('#q-back'),err=$('#q-err'),cnt=$('#q-count'),bar=$('#q-bar'),cheer=$('#q-cheer');
+  var CHEERS=['','Mantap, lanjut.','Sudah sepertiga jalan.','Setengah jalan!','Sedikit lagi.','Hampir selesai.','Langkah terakhir!'];
+  var DRAFT='jn-fsp-draft';
+
+  var val=function(n){var el=form.querySelector('[name="'+n+'"]:checked');return el?el.value:''};
+  var vals=function(n){return $$('[name="'+n+'"]:checked',form).map(function(el){return el.value})};
+  var txt=function(n){var el=form.elements[n];return el?el.value.trim():''};
+  var sc=function(n){var el=form.querySelector('[name="'+n+'"]:checked');return el?+el.getAttribute('data-s'):0};
+
+  function save(){
+    var d={step:cur};
+    $$('input,textarea',form).forEach(function(el){
+      if(el.type==='radio'||el.type==='checkbox'){if(el.checked)(d[el.name]=d[el.name]||[]).push(el.value)}
+      else d[el.name]=el.value;
+    });
+    store.set(DRAFT,d);
+  }
+  function load(){
+    var d=store.get(DRAFT);if(!d)return;
+    $$('input,textarea',form).forEach(function(el){
+      var v=d[el.name];if(v==null)return;
+      if(el.type==='radio'||el.type==='checkbox')el.checked=v.indexOf(el.value)>-1;
+      else el.value=v;
+    });
+    if(d.step>0&&d.step<steps.length)cur=d.step;
+  }
+
+  function show(i){
+    steps.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    cur=i;err.textContent='';
+    cnt.textContent='Langkah '+(i+1)+' dari '+steps.length;
+    back.hidden=i===0;
+    // no progress bar on step 1; from step 2 it starts partly filled
+    bar.classList.toggle('hide',i===0);
+    $('i',bar).style.width=Math.round(((i+1)/(steps.length+1))*100)+'%';
+    cheer.textContent=CHEERS[i]||'';
+    next.textContent=i===steps.length-1?'Lihat rencana dukungan saya →':'Lanjut →';
+    save();
+  }
+
+  function check(i){
+    var k=steps[i].getAttribute('data-step');
+    if(k==='pain'){var n=vals('pain').length;if(!n)return 'Pilih minimal satu.';if(n>3)return 'Pilih maksimal 3 yang paling terasa.';return ''}
+    if(k==='model')return txt('model').length<15?'Ceritakan sedikit lagi, 1–2 kalimat sudah cukup.':'';
+    if(k==='contact'){
+      if(!txt('name')||!txt('biz')||!txt('city'))return 'Isi nama, nama usaha, dan kota.';
+      if(txt('wa').replace(/\D/g,'').length<9)return 'Nomor WhatsApp sepertinya belum lengkap.';
+      return '';
+    }
+    return val(k)?'':'Pilih salah satu dulu.';
+  }
+
+  // limit challenge picks to 3
+  $$('[name=pain]',form).forEach(function(el){el.addEventListener('change',function(){
+    if(vals('pain').length>3){el.checked=false;err.textContent='Maksimal 3. Pilih yang paling terasa.'}else err.textContent='';
+    save();
+  })});
+  // single-choice steps advance on tap
+  $$('input[type=radio]',form).forEach(function(el){el.addEventListener('change',function(){
+    save();var i=cur;setTimeout(function(){if(cur===i&&!check(i))show(i+1)},reduce?0:260);
+  })});
+  $$('input:not([type=radio]):not([type=checkbox]),textarea',form).forEach(function(el){el.addEventListener('input',save)});
+
+  back.addEventListener('click',function(){if(cur>0)show(cur-1)});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=check(cur);
+    if(m){err.textContent=m;return}
+    if(cur<steps.length-1){show(cur+1);var f=steps[cur].querySelector('textarea,input:not([type=radio]):not([type=checkbox])');if(f&&!('ontouchstart' in window))f.focus();return}
+    result();
+  });
+
+  function result(){
+    var score={},why={};
+    Object.keys(SERVICES).forEach(function(k){score[k]=0});
+    var add=function(list){list.forEach(function(x){score[x[0]]+=x[1];if(x[2]&&!why[x[0]])why[x[0]]=x[2]})};
+    vals('pain').forEach(function(p){add(PAIN[p].s)});
+    add(PLAN[val('plan')]||[]);
+    if(sc('stage')<=1)add([['edu',1,'fondasi yang benar sejak awal paling murah'],['bazaar',1]]);
+    score.community+=1;score.promo+=1;
+
+    // investment readiness: early signal only, the team decides after a call
+    var ready=sc('stage')+sc('omzet')+sc('plan')+(txt('goal').length>20?1:0)+(txt('model').length>60?1:0);
+    if(vals('pain').indexOf('ops')>-1)ready-=1;
+    ready=Math.max(0,Math.min(ready,11));
+    if(ready<5)score.invest=Math.min(score.invest,2);
+
+    var ranked=Object.keys(score).sort(function(a,b){return score[b]-score[a]}).slice(0,4);
+    var top=score[ranked[0]]||1;
+    $('#res-list').innerHTML=ranked.map(function(k,i){
+      var pct=Math.max(62,Math.min(98,Math.round(70+28*score[k]/top)-i*3));
+      var w=why[k]?'Karena '+why[k]+'. ':'';
+      return '<li><span class="rk">'+(i+1)+'</span><div><b>'+esc(SERVICES[k].t)+'</b><span>'+esc(w)+'Dipasangkan dengan: '+esc(SERVICES[k].c)+'</span></div><span class="m">'+pct+'% cocok</span></li>';
+    }).join('');
+
+    var biz=txt('biz');
+    $('#res-title').textContent='Rencana dukungan untuk '+biz;
+    $('#res-sub').textContent=val('type')+' · '+txt('city')+' · '+val('stage');
+    var sig,sd;
+    if(ready>=8){sig='Kandidat kuat jalur investasi';sd='Profil Anda menarik untuk dibahas lebih dalam. Sebutkan ini saat kami hubungi.'}
+    else if(ready>=5){sig='Berpotensi, kita siapkan bersama';sd='Dengan laporan yang lebih rapi dan rencana yang jelas, usaha Anda bisa masuk jalur investasi.'}
+    else{sig='Fokus fondasi dulu';sd='Bangun sistem dan pelanggan setia dulu. Dukungan di atas dirancang persis untuk itu.'}
+    $('#res-sig').textContent=sig;$('#res-sig-d').textContent=sd+' Ini sinyal awal dari jawaban Anda, bukan keputusan.';
+
+    // compiled application, sent through the visitor's email app
+    var lines=[
+      'Halo tim JetNote,','','Saya mengajukan usaha saya untuk Full Support Program.','',
+      'Nama: '+txt('name'),'Nama usaha: '+biz,'Jenis usaha: '+val('type'),'Kota: '+txt('city'),
+      'WhatsApp: '+txt('wa'),'Instagram: '+(txt('ig')||'-'),'Diajak oleh: '+(txt('ref')||'-'),'',
+      'Lama berjalan: '+val('stage'),'Omzet per bulan: '+val('omzet'),
+      'Tantangan: '+vals('pain').map(function(p){return PAIN[p].l}).join(', '),
+      'Target 12 bulan: '+val('plan'),'',
+      'Model bisnis:',txt('model'),'','Rencana & kebutuhan:',txt('goal')||'-','',
+      'Dukungan yang paling cocok: '+ranked.map(function(k){return SERVICES[k].t}).join(', '),
+      'Sinyal investasi: '+sig,'','Terima kasih.'
+    ];
+    var send=$('#res-send');
+    send.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Pengajuan Full Support Program: '+biz)+'&body='+encodeURIComponent(lines.join('\n'));
+    send.onclick=function(){setTimeout(function(){$('#shr').classList.add('on')},400)};
+
+    // referral share
+    var refUrl=PAGE+'?ref='+encodeURIComponent(biz);
+    var msg='Aku baru ajukan '+biz+' ke JetNote Full Support Program: bantuan cari karyawan, info bazar & event investor, promosi bareng sesama usaha F&B, sampai peluang diinvestasi. Cek kecocokan usahamu, cuma 3 menit (tulis '+biz+' di kolom "Diajak oleh" ya): '+refUrl;
+    $('#shr-wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+    $('#shr-copy').onclick=function(){
+      var b=this;
+      var done=function(){b.textContent='Link tersalin ✓';setTimeout(function(){b.textContent='Salin link ajakan'},2000)};
+      var fallback=function(){
+        if(navigator.share)navigator.share({title:'JetNote Full Support Program',text:msg}).catch(function(){});
+        else prompt('Salin link ini:',msg);
+      };
+      if(navigator.clipboard)navigator.clipboard.writeText(msg).then(done,fallback);
+      else fallback();
+    };
+
+    form.style.display='none';
+    var res=$('#res');res.classList.add('on');
+    setTimeout(function(){$('#res-meter').style.width=Math.round(ready/11*100)+'%'},120);
+    res.focus({preventScroll:true});
+    $('#quiz').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    store.set(DRAFT,null);
+  }
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  load();
+  // prefill referrer from a shared link
+  var ref=new URLSearchParams(location.search).get('ref');
+  if(ref&&!txt('ref'))form.elements.ref.value=ref.slice(0,80);
+  show(cur);
+})();
+</script>
+</body>
+</html>

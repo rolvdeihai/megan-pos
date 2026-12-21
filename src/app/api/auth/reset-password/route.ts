@@ -4,11 +4,11 @@ import { hashPassword } from '@/lib/auth-utils';
 
 export async function POST(request: NextRequest) {
   try {
-    const { email, password } = await request.json();
+    const { email, password, otp } = await request.json();
 
-    if (!email || !password) {
+    if (!email || !password || !otp) {
       return NextResponse.json(
-        { error: 'Email dan password diperlukan' },
+        { error: 'Email, password, dan kode OTP diperlukan' },
         { status: 400 }
       );
     }
@@ -33,6 +33,32 @@ export async function POST(request: NextRequest) {
         { error: 'User tidak ditemukan' },
         { status: 404 }
       );
+    }
+
+    // The caller must have just verified a forgot_password OTP for this email
+    // (via /api/otp/verify). Each verified code resets the password once.
+    const { data: otpRecord } = await supabaseAdmin
+      .from('otps')
+      .select('id')
+      .eq('email', email)
+      .eq('otp', String(otp))
+      .eq('type', 'forgot_password')
+      .eq('verified', true)
+      .gt('expires_at', new Date().toISOString())
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (!otpRecord) {
+      return NextResponse.json(
+        { error: 'Kode OTP tidak valid atau sudah kadaluarsa. Silakan minta kode baru.' },
+        { status: 401 }
+      );
+    }
+
+    const { error: consumeError } = await supabaseAdmin.from('otps').delete().eq('id', otpRecord.id);
+    if (consumeError) {
+      return NextResponse.json({ error: 'Gagal memverifikasi OTP' }, { status: 500 });
     }
 
     // Hash the new password using bcrypt

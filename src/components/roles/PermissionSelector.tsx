@@ -44,6 +44,9 @@ const PERMISSION_CATEGORIES: Record<string, string[]> = {
     'manage_settings',
     'manage_billing',
   ],
+  'Keamanan Login': [
+    'require_two_step_login',
+  ],
 };
 
 export default function PermissionSelector({

@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { PERMISSION_DEFINITIONS } from '@/lib/permissions';
+import { getActor } from '@/lib/request-actor';
 
 // Seed permissions to database
 export async function POST(request: NextRequest) {
+  const actor = await getActor(request);
+  if (!actor?.isOwner) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const results = [];
     
@@ -45,6 +48,8 @@ export async function POST(request: NextRequest) {
 
 // Get seed status
 export async function GET(request: NextRequest) {
+  const actor = await getActor(request);
+  if (!actor) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const { data: permissions, error } = await supabase
       .from('permissions')

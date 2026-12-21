@@ -1,7 +1,11 @@
 // src/app/api/send-invoice/route.ts
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { getActor } from '@/lib/request-actor';
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  if (!(await getActor(request))) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const { email, orderNumber, customerName, totalAmount, items, invoiceHtml } = await request.json();
 

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { getEmployeePermissionsForAuth } from '@/lib/rbac-server';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { ownerCookiePayload, staffCookiePayload } from '@/lib/session';
 import { cookies } from 'next/headers';
 
 export async function GET(request: NextRequest) {
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
     const ownerCookie = cookieStore.get('megan_pos_auth');
 
     if (ownerCookie?.value) {
-      const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+      const authData = (await ownerCookiePayload(ownerCookie.value));
       const userId = authData?.userId;
 
       if (!userId) {
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
     // Cek staff cookie
     const staffCookie = cookieStore.get('megan_pos_staff');
     if (staffCookie?.value) {
-      const authData = parseJsonCookie<{ userId?: string; originalUserId?: string }>(staffCookie.value);
+      const authData = (await staffCookiePayload(staffCookie.value));
       const userId = authData?.userId; // Ini adalah employee.id
       const originalUserId = authData?.originalUserId; // Ini adalah user.id (owner)
 

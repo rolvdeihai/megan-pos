@@ -1,36 +1,28 @@
 // src/app/(public)/menu/page.tsx
-import { supabase } from '@/lib/supabase';
+import { findPublicRestaurant, getPublicCategories, getPublicMenu, getPublicSettings } from '@/lib/public-storefront';
 import { notFound } from 'next/navigation';
 import MenuItemCard from '@/components/menu/MenuItemCard';
 import RestaurantHeader from '@/components/menu/RestaurantHeader';
-import { applyIngredientAvailability } from '@/lib/menu-availability';
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export default async function PublicMenuPage({ params }: Props) {
-  // Fetch restaurant data
-  const { data: restaurant, error: restaurantError } = await supabase
-    .from('users')
-    .select('*')
-    .eq('restaurant_slug', params.slug)
-    .single();
+  const { slug } = await params;
+  // Fetch restaurant data (server-side; visitors have no direct DB access)
+  const restaurant = await findPublicRestaurant(slug);
 
-  if (restaurantError || !restaurant) {
+  if (!restaurant) {
     notFound();
   }
 
   const userId = restaurant.id;
 
   // Fetch restaurant settings
-  const { data: settings, error: settingsError } = await supabase
-    .from('restaurant_settings')
-    .select('*')
-    .eq('user_id', userId)
-    .single();
+  const settings = await getPublicSettings(userId);
 
   // Jika tidak ada settings, gunakan default
   const finalSettings = settings || {
@@ -58,35 +50,10 @@ export default async function PublicMenuPage({ params }: Props) {
     );
   }
 
-  // Fetch menu categories - PERBAIKI QUERY
-  const { data: categories } = await supabase
-    .from('menu_categories')
-    .select('*')
-    .eq('user_id', userId)
-    .eq('is_active', true)
-    .order('display_order');
-
-  // Fetch menu items - PERBAIKI QUERY
-  const { data: menuItems } = await supabase
-    .from('menu_items')
-    .select('*')
-    .eq('user_id', userId)
-    .eq('is_available', true)
-    .order('name');
-
-  const menuIds = (menuItems || []).map((item) => item.id);
-  let recipeRows: any[] = [];
-
-  if (menuIds.length > 0) {
-    const { data } = await supabase
-      .from('menu_item_ingredients')
-      .select('menu_item_id, quantity, inventory(name, current_stock)')
-      .in('menu_item_id', menuIds);
-
-    recipeRows = data || [];
-  }
-
-  const resolvedMenuItems = applyIngredientAvailability(menuItems || [], recipeRows);
+  const [categories, resolvedMenuItems] = await Promise.all([
+    getPublicCategories(userId),
+    getPublicMenu(userId),
+  ]);
 
   // Group items by category
   const itemsByCategory: Record<string, any[]> = {};
@@ -153,7 +120,7 @@ export default async function PublicMenuPage({ params }: Props) {
                     <MenuItemCard
                       key={item.id}
                       item={item}
-                      restaurantSlug={params.slug}
+                      restaurantSlug={slug}
                       settings={settings}
                     />
                   ))}
@@ -171,7 +138,7 @@ export default async function PublicMenuPage({ params }: Props) {
                   <MenuItemCard
                     key={item.id}
                     item={item}
-                    restaurantSlug={params.slug}
+                    restaurantSlug={slug}
                     settings={settings}
                   />
                 ))}

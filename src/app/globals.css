@@ -90,3 +90,8 @@
     animation: scale-in 0.35s ease-out both;
   }
 }
+/* Website booking: indeterminate "waiting for the cashier" bar */
+@keyframes booking-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}

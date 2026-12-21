@@ -139,6 +139,13 @@ export default function OrdersPage({ autoOpen = false }: OrdersPageProps) {
     }
   }, [user]);
 
+  // Refresh when the booking popup accepts or rejects a website booking
+  useEffect(() => {
+    const onBookingsChanged = () => fetchData();
+    window.addEventListener('megan:bookings-changed', onBookingsChanged);
+    return () => window.removeEventListener('megan:bookings-changed', onBookingsChanged);
+  });
+
   const fetchData = async () => {
     if (!ownerId) return;
 
@@ -153,6 +160,8 @@ export default function OrdersPage({ autoOpen = false }: OrdersPageProps) {
           order_items(id, quantity)
         `)
         .eq('user_id', ownerId)
+        // Website bookings appear only after the cashier accepts them
+        .or('booking_status.is.null,booking_status.neq.awaiting')
         .order('created_at', { ascending: false });
 
       const { data: ordersData, error: ordersError } = await query;

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { ownerCookiePayload } from '@/lib/session';
 import { cookies } from 'next/headers';
 
 // Update role
@@ -18,7 +18,7 @@ export async function PUT(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+    const authData = (await ownerCookiePayload(ownerCookie.value));
     const userId = authData?.userId;
 
     if (!userId) {
@@ -132,7 +132,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+    const authData = (await ownerCookiePayload(ownerCookie.value));
     const userId = authData?.userId;
 
     if (!userId) {

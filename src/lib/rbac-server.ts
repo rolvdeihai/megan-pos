@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getLegacyRolePermissions, normalizePermissions } from '@/lib/permissions';
 
 export async function getRolePermissionCodes(roleId: string): Promise<string[]> {

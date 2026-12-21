@@ -1,14 +1,17 @@
 // src/app/api/send-email/route.ts
 
 import { NextRequest, NextResponse } from 'next/server';
+import { getActor } from '@/lib/request-actor';
 
 const GOOGLE_APPS_SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_APPS_SCRIPT_EMAIL_URL || process.env.GOOGLE_APPS_SCRIPT_EMAIL_URL;
 
 export async function POST(request: NextRequest) {
+  // Logged-in restaurant users only: otherwise this is an open mail relay.
+  if (!(await getActor(request))) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
-    
-    console.log('Email request:', body);
 
     if (!GOOGLE_APPS_SCRIPT_URL) {
       console.warn('⚠️ GAS URL not configured, logging only');

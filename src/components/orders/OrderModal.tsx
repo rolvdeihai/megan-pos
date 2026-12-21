@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { XMarkIcon, PlusIcon, MinusIcon, MagnifyingGlassIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon, PlusIcon, MinusIcon, MagnifyingGlassIcon, ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
+import { usePersistedToggle } from '@/lib/use-persisted-toggle';
 import { buildTableAvailability, type TableOrderStatus } from '@/lib/table-availability';
 import { combineReservationDateTime, getLocalDateInput, getLocalTimeInput } from '@/lib/reservation-datetime';
 import { motion } from 'framer-motion';
@@ -79,6 +80,8 @@ export default function OrderModal({
   const [menuSearchQuery, setMenuSearchQuery] = useState('');
   // On short (landscape phone) screens the price breakdown is collapsed behind the total
   const [showBreakdown, setShowBreakdown] = useState(false);
+  // Reservation date/time picker is collapsed by default so only the tables show
+  const [showReservation, toggleReservation] = usePersistedToggle('megan_pos_show_reservation', false);
 
   const filteredItems = useMemo(() => {
     const items = selectedCategoryId === 'all'
@@ -225,32 +228,57 @@ export default function OrderModal({
   // Helper to render table selection content
   const renderTableTab = () => (
     <div className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Tanggal Reservasi
-        </label>
-        <input
-          type="date"
-          value={selectedDate}
-          onChange={(e) => setSelectedDate(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary/30 focus:border-primary"
-          min={getLocalDateInput()}
-        />
-      </div>
+      <div className="rounded-lg border border-gray-200">
+        <button
+          type="button"
+          onClick={toggleReservation}
+          aria-expanded={showReservation}
+          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 text-left hover:bg-gray-50 rounded-lg"
+        >
+          <span className="text-sm font-medium text-gray-700">Waktu Reservasi</span>
+          <span className="flex items-center gap-2 text-sm text-gray-500">
+            {!showReservation && (
+              <span>
+                {selectedDate === getLocalDateInput()
+                  ? 'Hari ini'
+                  : new Date(`${selectedDate}T00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                {', '}{selectedHour}
+              </span>
+            )}
+            <ChevronDownIcon className={`w-4 h-4 transition-transform ${showReservation ? 'rotate-180' : ''}`} />
+          </span>
+        </button>
 
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Jam Reservasi
-        </label>
-        <input
-          type="time"
-          value={selectedHour}
-          onChange={(e) => setSelectedHour(e.target.value)}
-          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary/30 focus:border-primary"
-        />
-        <p className="mt-1 text-xs text-gray-500">
-          Tanggal otomatis hari ini, tinggal pilih jam jika perlu diubah.
-        </p>
+        {showReservation && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-3 pb-3">
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">
+                Tanggal Reservasi
+              </label>
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary/30 focus:border-primary"
+                min={getLocalDateInput()}
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">
+                Jam Reservasi
+              </label>
+              <input
+                type="time"
+                value={selectedHour}
+                onChange={(e) => setSelectedHour(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-primary/30 focus:border-primary"
+              />
+            </div>
+            <p className="sm:col-span-2 text-xs text-gray-500">
+              Tanggal otomatis hari ini, tinggal pilih jam jika perlu diubah.
+            </p>
+          </div>
+        )}
       </div>
 
       <div>

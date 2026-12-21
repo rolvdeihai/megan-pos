@@ -12,7 +12,16 @@ const nextConfig = {
         hostname: 'lh3.googleusercontent.com',
       }
     ]
-  }
+  },
+  // Landing pages are static HTML in public/ (served at / and /program)
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/landing/index.html' },
+        { source: '/full-support-program', destination: '/full-support-program/index.html' },
+      ],
+    };
+  },
   // HAPUS output: 'export' dan unoptimized: true
 }
 

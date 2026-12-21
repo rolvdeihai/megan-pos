@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { supabase } from '@/lib/supabase';
 import Navbar from '@/components/layout/Navbar';
 
 type InvoiceItem = {
@@ -67,27 +66,26 @@ export default function PublicInvoicePage() {
 
     try {
       const normalizedSlug = slug.trim().toLowerCase();
+      const res = await fetch(
+        `/api/public/${encodeURIComponent(normalizedSlug)}/invoice/${encodeURIComponent(orderId)}`,
+        { cache: 'no-store' }
+      );
+      const payload = await res.json().catch(() => ({}));
 
-      const { data: restaurantData, error: restaurantError } = await supabase
-        .from('users')
-        .select('id, restaurant_name, restaurant_slug')
-        .ilike('restaurant_slug', normalizedSlug)
-        .maybeSingle();
-
-      if (restaurantError || !restaurantData) {
-        setErrorMessage('Restoran tidak ditemukan.');
+      if (!res.ok || !payload.order) {
+        setErrorMessage(
+          payload.error === 'Restoran tidak ditemukan'
+            ? 'Restoran tidak ditemukan.'
+            : 'Invoice tidak ditemukan untuk order ini.'
+        );
+        if (payload.restaurant) setRestaurant(payload.restaurant);
         return;
       }
 
+      const restaurantData = payload.restaurant;
       setRestaurant(restaurantData);
 
-      const { data: settingsData } = await supabase
-        .from('restaurant_settings')
-        .select('*')
-        .eq('user_id', restaurantData.id)
-        .maybeSingle();
-
-      const resolvedSettings = settingsData || {
+      const resolvedSettings = payload.settings || {
         primary_color: '#3B82F6',
         secondary_color: '#10B981',
       };
@@ -95,45 +93,7 @@ export default function PublicInvoicePage() {
       setSettings(resolvedSettings);
       applyTheme(resolvedSettings.primary_color, resolvedSettings.secondary_color);
 
-      const { data: orderData, error: orderError } = await supabase
-        .from('orders')
-        .select(`
-          id,
-          order_number,
-          order_type,
-          status,
-          payment_status,
-          customer_name,
-          customer_phone,
-          delivery_address,
-          notes,
-          subtotal,
-          tax_percentage,
-          tax_amount,
-          service_charge_percentage,
-          service_charge_amount,
-          delivery_fee,
-          discount_percentage,
-          discount_amount,
-          total_amount,
-          created_at,
-          restaurant_tables(table_number),
-          order_items(
-            quantity,
-            unit_price,
-            total_price,
-            special_instructions,
-            menu_items(name)
-          )
-        `)
-        .eq('id', orderId)
-        .eq('user_id', restaurantData.id)
-        .maybeSingle();
-
-      if (orderError || !orderData) {
-        setErrorMessage('Invoice tidak ditemukan untuk order ini.');
-        return;
-      }
+      const orderData = payload.order;
 
       const normalizedItems: InvoiceItem[] = (orderData.order_items || []).map((item: any) => {
         const qty = Number(item.quantity) || 0;

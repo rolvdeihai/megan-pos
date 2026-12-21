@@ -1,7 +1,7 @@
 // src/app/api/auth/me/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { ownerCookiePayload } from '@/lib/session';
 import { cookies } from 'next/headers';
 
 export async function GET(request: NextRequest) {
@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ user: null });
     }
 
-    const authData = parseJsonCookie<{ userId?: string }>(authCookie.value);
+    const authData = (await ownerCookiePayload(authCookie.value));
     const userId = authData?.userId;
 
     if (!userId) {

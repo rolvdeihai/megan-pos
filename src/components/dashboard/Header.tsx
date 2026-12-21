@@ -86,7 +86,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
     const { data: restaurantData } = await supabase
       .from('users')
-      .select('*')
+      .select('id, email, full_name, phone, restaurant_name, restaurant_slug, subscription_tier, subscription_end_date, created_at, updated_at, is_verified, pricing_tier')
       .eq('id', ownerId)
       .single();
 

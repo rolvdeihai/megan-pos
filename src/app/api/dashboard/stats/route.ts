@@ -1,7 +1,7 @@
 // app/api/dashboard/stats/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { ownerCookiePayload, staffCookiePayload } from '@/lib/session';
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     let isStaff = false;
 
     if (ownerCookie) {
-      const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+      const authData = (await ownerCookiePayload(ownerCookie.value));
       userId = authData?.userId || null;
     }
 
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     if (!userId) {
       const staffCookie = request.cookies.get('megan_pos_staff');
       if (staffCookie) {
-        const authData = parseJsonCookie<{ originalUserId?: string }>(staffCookie.value);
+        const authData = (await staffCookiePayload(staffCookie.value));
         userId = authData?.originalUserId || null;
         isStaff = true;
       }

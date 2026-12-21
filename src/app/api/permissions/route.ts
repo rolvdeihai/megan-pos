@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PERMISSION_DEFINITIONS } from '@/lib/permissions';
 import { cookies } from 'next/headers';
-import { parseJsonCookie } from '@/lib/cookie-utils';
+import { ownerCookiePayload } from '@/lib/session';
 
 // Get all available permissions
 export async function GET(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const authData = parseJsonCookie<{ userId?: string }>(ownerCookie.value);
+    const authData = (await ownerCookiePayload(ownerCookie.value));
     const userId = authData?.userId;
 
     if (!userId) {

@@ -59,24 +59,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
         const fetchThemeBySlug = async (slugParam: string) => {
             const normalizedSlug = slugParam.trim().toLowerCase();
-            const { data: restaurant } = await supabase
-                .from('users')
-                .select('id')
-                .ilike('restaurant_slug', normalizedSlug)
-                .maybeSingle();
-
-            if (!restaurant?.id) {
+            try {
+                const res = await fetch(`/api/public/${encodeURIComponent(normalizedSlug)}/theme`);
+                if (!res.ok) {
+                    resetTheme();
+                    return;
+                }
+                const data = await res.json();
+                setAndApply(data?.primary_color, data?.secondary_color);
+            } catch {
                 resetTheme();
-                return;
             }
-
-            const { data } = await supabase
-                .from('restaurant_settings')
-                .select('primary_color, secondary_color')
-                .eq('user_id', restaurant.id)
-                .single();
-
-            setAndApply(data?.primary_color, data?.secondary_color);
         };
 
         if (ownerId) {
